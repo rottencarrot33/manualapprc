@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Οδηγός Pylon Hybrid</title>
-    <meta name="claude:search" content="Ελληνικός οδηγός υποστήριξης με σύντομες οδηγίες βήμα προς βήμα για Pylon Hybrid, Kalypso, ξενοδοχείο, myDATA και πάροχο ηλεκτρονικής τιμολόγησης. Ο χρήστης ψάχνει μια εργασία και ανοίγει κατηγορίες σε accordion. Πορτοκαλί και λευκό, με σκοτεινό θέμα, πίνακες κωδικών και στιγμιότυπα οθόνης. Knowledge base, εγχειρίδιο χρήσης.">
+    <meta name="theme-color" content="#e8590c">
+    <title>Βοήθεια Pylon</title>
+    <meta name="claude:search" content="Εφαρμογή βοήθειας για πελάτες Pylon, Kalypso και ξενοδοχειακού. Ο χρήστης διαλέγει τον τύπο της επιχείρησής του (εστίαση, ξενοδοχείο, λιανική, χονδρική, λογιστήριο) και βλέπει μόνο τους οδηγούς που τον αφορούν, με αναζήτηση και ρυθμίσεις. Πορτοκαλί μπάρα, λίστες και κάρτες σαν εφαρμογή κινητού, με σκοτεινό θέμα.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -124,45 +125,126 @@
       @media (prefers-reduced-motion: reduce) {
         .acc-panel, .acc-chev { transition: none; }
       }
+    
+      :root { --app-bg: #fff7f1; --on-accent: #ffffff; }
+      :root.dark { --app-bg: #15100c; }
+      html, body { min-height: 100%; }
+      body { background: var(--app-bg); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+      button, a, input { font: inherit; }
+      .app { min-height: 100dvh; display: flex; flex-direction: column; }
+
+      .appbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2px; min-height: 58px; padding: 0 6px; background: var(--accent); color: var(--on-accent); box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
+      .appbar h1 { flex: 1; min-width: 0; margin: 0 10px; font: 700 20px/1.2 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+      .icon-btn:active, .icon-btn:hover { background: rgb(255 255 255 / .16); }
+      .icon-btn svg { width: 24px; height: 24px; }
+
+      #view { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px 104px; outline: none; }
+      body.no-tabs #view { padding-bottom: 32px; }
+
+      .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+      body.no-tabs .tabbar { display: none; }
+      .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
+      .tab .ic { width: 60px; height: 32px; display: grid; place-items: center; border-radius: 16px; transition: background .15s; }
+      .tab svg { width: 22px; height: 22px; }
+      .tab.on { color: var(--accent-ink); }
+      .tab.on .ic { background: var(--surface-2); }
+
+      .hello { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+      .hello p { width: 100%; margin: 0 0 2px; font-size: 14px; color: var(--muted); }
+      .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+      .chip-edit { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; background: var(--surface); }
+
+      .sec-h { margin: 22px 4px 8px; font: 700 15px/1.3 var(--font-display); color: var(--muted); }
+      .list { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+      .row { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 14px 12px 16px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; cursor: pointer; }
+      .row:first-child { border-top: 0; }
+      .row:active, .row:hover { background: var(--surface-2); }
+      .row-t { flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
+      .row-s { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+      .badge { flex: none; min-width: 26px; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); color: var(--accent-ink); font-size: 12px; font-weight: 700; text-align: center; }
+      .chev { flex: none; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); margin-right: 4px; }
+
+      .intro { margin: 0 4px 14px; font-size: 14px; color: var(--muted); }
+      .task-card { padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+      .task-card > h3 { font-size: 19px !important; margin-bottom: 8px !important; }
+      .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+      .pager a { display: flex; flex-direction: column; gap: 2px; min-height: 58px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.3; }
+      .pager a span { font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+      .pager a.next { text-align: right; grid-column: 2; }
+
+      .search-field { position: relative; margin-bottom: 14px; }
+      .search-field svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--accent-ink); pointer-events: none; }
+      .search-field input { width: 100%; min-height: 52px; padding: 10px 14px 10px 44px; border: 1.5px solid var(--accent); border-radius: 16px; background: var(--surface); color: var(--ink); font-size: 16px; outline: none; }
+      .search-field input:focus { box-shadow: 0 0 0 4px rgb(232 89 12 / .18); }
+      .label { margin: 0 4px 8px; font-size: 14px; color: var(--muted); }
+      .empty { padding: 32px 16px; border: 2px dashed var(--line); border-radius: 16px; text-align: center; color: var(--muted); }
+
+      .setup h2 { margin: 8px 4px 6px; font: 800 28px/1.15 var(--font-display); color: var(--ink); }
+      .setup > p { margin: 0 4px 18px; color: var(--muted); }
+      .biz-list { display: grid; gap: 10px; margin-bottom: 18px; }
+      .biz { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+      .biz .bi { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--surface-2); color: var(--accent-ink); }
+      .biz .bi svg { width: 26px; height: 26px; }
+      .biz b { display: block; font: 700 17px/1.25 var(--font-display); }
+      .biz small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+      .biz .tick { margin-left: auto; width: 26px; height: 26px; flex: none; border: 2px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: transparent; }
+      .biz[aria-pressed="true"] { border-color: var(--accent); background: var(--note-bg); }
+      .biz[aria-pressed="true"] .tick { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .biz .tick svg { width: 16px; height: 16px; }
+      .primary { width: 100%; min-height: 54px; border: 0; border-radius: 16px; background: var(--accent); color: #fff; font: 700 17px var(--font-display); cursor: pointer; }
+      .primary:disabled { opacity: .45; cursor: default; }
+      .hint { margin: 10px 4px 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+      .set-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px; border-top: 1px solid var(--line); cursor: pointer; }
+      .set-row:first-child { border-top: 0; }
+      .set-row .row-t { font-weight: 600; }
+      .switch { position: relative; width: 50px; height: 30px; flex: none; }
+      .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+      .switch span { position: absolute; inset: 0; border-radius: 15px; background: var(--line); transition: background .15s; pointer-events: none; }
+      .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform .15s; }
+      .switch input:checked + span { background: var(--accent); }
+      .switch input:checked + span::after { transform: translateX(20px); }
+      .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface-2); }
+      .seg button { min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+      .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+      .about { margin: 22px 4px 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
     </style>
   </head>
   <body>
-    <div class="sticky top-0 z-20 border-b border-line bg-bg pt-3.5 pb-2.5">
-      <div class="wrap">
-        <form class="flex items-center justify-between gap-2" role="search" onsubmit="return false">
-          <label class="relative m-0 min-w-0 max-w-[420px] flex-1" for="q">
-            <span class="sr-only">Αναζήτηση οδηγιών</span>
-            <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="q" type="search" autocomplete="off" aria-label="Αναζήτηση" class="w-full rounded-full border-[1.5px] border-accent bg-surface py-[7px] pr-[38px] pl-9 text-[15px] leading-tight font-medium text-ink outline-none transition-shadow focus:ring-4 focus:ring-accent/20">
-            <button id="clear" type="button" aria-label="Καθαρισμός αναζήτησης" class="absolute top-1/2 right-2 size-[26px] -translate-y-1/2 rounded-full text-[17px] leading-none text-muted hover:bg-surface-2 hover:text-ink" hidden>×</button>
-          </label>
-          <button type="button" id="theme" class="pill-btn shrink-0" aria-label="Εναλλαγή φωτεινού / σκοτεινού θέματος">
-            <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg class="hidden size-4 dark:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            <span class="max-[480px]:hidden">Θέμα</span>
-          </button>
-        </form>
-        <div id="status" class="mt-2 min-h-[1.2em] text-[13px] text-muted tabular-nums" aria-live="polite"></div>
-      </div>
+    <div class="app">
+      <header class="appbar">
+        <button type="button" id="back" class="icon-btn" aria-label="Πίσω" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h1 id="title">Βοήθεια</h1>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <nav class="tabbar" id="tabbar" aria-label="Κύριο μενού">
+        <a class="tab" href="#home" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span>Οδηγοί</a>
+        <a class="tab" href="#search" data-tab="search"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>Αναζήτηση</a>
+        <a class="tab" href="#settings" data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>Ρυθμίσεις</a>
+      </nav>
     </div>
 
-    <main class="wrap pt-6 pb-12">
-      <div id="empty" class="rounded-card border-2 border-dashed border-line px-4 py-10 text-center text-muted" hidden>
-        <strong class="mb-1 block font-display text-lg leading-snug font-bold text-ink">Δεν βρέθηκε τίποτα για <span id="empty-q"></span></strong>
-        Δοκιμάστε μια πιο γενική λέξη, π.χ. «πελάτης», «είδος» ή «δελτίο».
+    <dialog id="shot-modal" aria-label="Εικόνα" class="m-auto w-[min(1140px,calc(100vw-24px))] max-w-none rounded-card border border-line bg-bg p-0 text-ink backdrop:bg-black/70">
+      <div class="p-2"><img id="shot-img" class="block h-auto w-full rounded-md" src="" alt=""></div>
+      <div class="flex items-center gap-3 border-t border-line px-3 py-2.5 text-sm text-muted">
+        <span id="shot-cap"></span>
+        <form method="dialog" class="ml-auto"><button class="pill-btn px-3.5 py-1">Κλείσιμο</button></form>
       </div>
-      <div id="manuals">
+    </dialog>
+
+    <div id="content" hidden>
 
       <section class="mb-9" id="vasikes" data-manual>
         <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
           <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">Βασικές Οντότητες</h2>
-          <label class="sec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" autocomplete="off" data-sec-q aria-label="Αναζήτηση σε: Βασικές Οντότητες"></label>
-          <button type="button" class="pill-btn rounded-lg" data-toggle-all>Άνοιγμα όλων</button>
         </div>
-        <p class="sec-empty" data-sec-empty hidden>Δεν βρέθηκε τίποτα σε αυτή την ενότητα.</p>
         <div class="overflow-hidden rounded-card border border-line">
 
-          <div class="acc" id="pelates" data-cat>
+          <div class="acc" id="pelates" data-cat data-biz="retail wholesale accounting">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Πελάτες και επαφές</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -199,7 +281,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="lista" data-cat>
+          <div class="acc" id="lista" data-cat data-biz="retail wholesale accounting">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Η λίστα και η καρτέλα πελατών</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -277,7 +359,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="apothiki" data-cat>
+          <div class="acc" id="apothiki" data-cat data-biz="retail wholesale">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Αποθήκη και είδη</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -377,7 +459,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kostos" data-cat>
+          <div class="acc" id="kostos" data-cat data-biz="retail wholesale">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Κόστος και απογραφή</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -464,7 +546,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="crm" data-cat>
+          <div class="acc" id="crm" data-cat data-biz="retail wholesale accounting hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">CRM και ημερολόγια</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -502,7 +584,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="rythmiseis" data-cat>
+          <div class="acc" id="rythmiseis" data-cat data-biz="retail wholesale accounting hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Ρυθμίσεις χρήστη και email</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -568,99 +650,11 @@
               </div>
             </div></div></div>
           </div>
-          <div class="acc" id="periferiaka" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Ταμείο: EFT POS, οθόνη πελάτη, συρτάρι</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="periferiaka" data-cat data-biz="retail">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Πληρωμή με κάρτα</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <p class="mb-3.5 text-sm text-muted">Κάντε τα βήματα με αυτή τη σειρά: POS <span class="arrow" aria-hidden="true">›</span> Device Manager <span class="arrow" aria-hidden="true">›</span> ΠΟΛ. 1155 <span class="arrow" aria-hidden="true">›</span> τρόπος πληρωμής <span class="arrow" aria-hidden="true">›</span> συσκευή <span class="arrow" aria-hidden="true">›</span> terminal ID.</p>
               <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βρίσκω ποιο POS έχει ο πελάτης</h3>
-                  <ol class="steps">
-                    <li>Ρωτήστε τον πελάτη ποιο μοντέλο POS έχει και από ποια τράπεζα.</li>
-                    <li>Ψάξτε το μοντέλο στη λίστα της ΑΑΔΕ «Μοντέλα POS για τα οποία έχει υποβληθεί δήλωση συμμόρφωσης» (aade.gr <span class="arrow" aria-hidden="true">›</span> Διασύνδεση POS – ταμειακών συστημάτων).</li>
-                    <li>Από το manual του μοντέλου δείτε με ποιο πρωτόκολλο συνδέεται (π.χ. VX520 με WebECR).</li>
-                  </ol>
-                  <p class="mt-2.5 text-sm text-muted">Έχει γίνει επιτυχής διασύνδεση και με SoftPOS της Nexi, με πρωτόκολλο WebECR μέσω Nexi, σε συνεργασία με τη FinConnect.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Εγκαθιστώ τον Epsilon Device Manager στον server</h3>
-                  <ol class="steps">
-                    <li>Διπλό κλικ στο setup <span class="arrow" aria-hidden="true">›</span> <span class="ui">Επόμενο <span class="arrow" aria-hidden="true">›</span> Εγκατάσταση <span class="arrow" aria-hidden="true">›</span> Τέλος</span>.</li>
-                    <li>Ελέγξτε ότι ο server έχει στατική IP: <span class="ui">Πίνακας Ελέγχου <span class="arrow" aria-hidden="true">›</span> Network and Sharing Center</span> <span class="arrow" aria-hidden="true">›</span> Ethernet <span class="arrow" aria-hidden="true">›</span> <span class="ui">Properties</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Internet Protocol Version 4</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Properties</span>. Πρέπει να είναι επιλεγμένο το <span class="ui">Use the following IP address</span>.</li>
-                    <li>Ανοίξτε τον Epsilon Device Manager <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Settings</span>.</li>
-                    <li>Στο <span class="ui">Web API Address</span> βάλτε http://IP-του-server:9011 (π.χ. http://192.168.1.174:9011) <span class="arrow" aria-hidden="true">›</span> <span class="ui">Save</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Χωρίς στατική IP ο server δεν μπορεί να μοιράζει το POS στους άλλους υπολογιστές.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Συνδέω το POS στον Device Manager (WebECR)</h3>
-                  <ol class="steps">
-                    <li>Στον Epsilon Device Manager πηγαίνετε στο tab <span class="ui">EFT POS</span>.</li>
-                    <li>Στο <span class="ui">Channel1</span> διαλέξτε <span class="ui">Provider</span>: Euronet, <span class="ui">Protocol</span>: WebEcr και γράψτε το μοντέλο στο <span class="ui">Description</span> (π.χ. vx520).</li>
-                    <li>Πατήστε το γρανάζι της γραμμής. Ανοίγει το <span class="ui">Euronet WebECR</span>.</li>
-                    <li>Ζητήστε από τον πελάτη να βγάλει κωδικό από το POS. Γράψτε τον στο <span class="ui">Terminal Code</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Redeem Code</span>.</li>
-                    <li>Ελέγξτε: <span class="ui">NSP Code</span> EuronetWebEcr, <span class="ui">A1098/A1155</span> YES, <span class="ui">Acquirer</span> epay.</li>
-                    <li>Πατήστε <span class="ui">Pair</span> <span class="arrow" aria-hidden="true">›</span> διαλέξτε το Terminal ID, <span class="ui">Electronic Provider</span> και <span class="ui">Channel 1</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Pair</span>.</li>
-                    <li>Συμπληρώνονται τα <span class="ui">Terminal ID</span> και <span class="ui">Internal ID</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Save</span>.</li>
-                  </ol>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-1.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-1.png" alt="Συνδέω το POS στον Device Manager (WebECR)" loading="lazy" decoding="async"></button>
-                    </figure>
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-2.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-2.png" alt="Συνδέω το POS στον Device Manager (WebECR)" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ την ΠΟΛ. 1155 στην εταιρία</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Εταιρίες</span> και ανοίξτε την εταιρία.</li>
-                    <li>Πατήστε <span class="ui">Ενέργειες <span class="arrow" aria-hidden="true">›</span> Ενεργοποίηση ΠΟΛ.1155</span>.</li>
-                    <li>Στο υποκατάστημα βάλτε <span class="ui">Ενεργό</span>: Ναι <span class="arrow" aria-hidden="true">›</span> <span class="ui">OK</span>.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω τρόπο πληρωμής για το POS</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Εμπορικό <span class="arrow" aria-hidden="true">›</span> Πληρωμή <span class="arrow" aria-hidden="true">›</span> Τρόποι πληρωμής</span> <span class="arrow" aria-hidden="true">›</span> νέος (π.χ. POS EPAY).</li>
-                    <li><span class="ui">Επεξεργάσιμο</span>: Ναι και <span class="ui">Ερώτηση για πληρωμή</span>: Ναι.</li>
-                    <li>Στις <span class="ui">Γραμμές μεθόδου</span> βάλτε <span class="ui">Πιστωτική Κάρτα</span> με ποσοστό 100 και διαλέξτε την κάρτα (π.χ. VISA).</li>
-                    <li>Αποθήκευση.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Στήνω τη συσκευή EFT στο Pylon</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Λοιπά <span class="arrow" aria-hidden="true">›</span> Συσκευές <span class="arrow" aria-hidden="true">›</span> Παραμετροποίηση συσκευών</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Νέο</span>.</li>
-                    <li><span class="ui">Τύπος Μηχανισμού</span>: eft Pos, <span class="ui">Μηχανισμός</span>: EFT Epsilon Device Manager (eftPos), <span class="ui">Όνομα</span>: π.χ. EFT SERVER.</li>
-                    <li>Πατήστε <span class="ui">Παράμετροι</span>.</li>
-                    <li>Στη <span class="ui">Διεύθυνση</span> βάλτε τη διεύθυνση του Device Manager (http://IP-του-server:9011) και στο <span class="ui">Όνομα Μηχανής</span> το όνομα του υπολογιστή <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-3.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-3.png" alt="Στήνω τη συσκευή EFT στο Pylon" loading="lazy" decoding="async"></button>
-                    </figure>
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-4.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-4.png" alt="Στήνω τη συσκευή EFT στο Pylon" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω το terminal ID του POS</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Λοιπά <span class="arrow" aria-hidden="true">›</span> Συσκευές <span class="arrow" aria-hidden="true">›</span> Παραμετροποίηση E.F.T. POS</span>.</li>
-                    <li>Επιλέξτε τη συσκευή που φτιάξατε (π.χ. EFT SERVER). Τις άλλες δύο γραμμές αγνοήστε τις.</li>
-                    <li><span class="ui">Συνδεδεμένο Τερματικό</span>: Ναι, <span class="ui">Κανάλι</span>: Channel 1 <span class="arrow" aria-hidden="true">›</span> Αποθήκευση.</li>
-                    <li>Πατήστε <span class="ui">Ενέργειες <span class="arrow" aria-hidden="true">›</span> EFT POS</span>.</li>
-                    <li>Προσθέστε το <span class="ui">Terminal ID</span> του POS με <span class="ui">Acquirer</span> epay και <span class="ui">Ενεργό</span>: Ναι <span class="arrow" aria-hidden="true">›</span> Αποθήκευση.</li>
-                  </ol>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-5.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-5.png" alt="Βάζω το terminal ID του POS" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Πληρώνω με κάρτα από το POS</h3>
                   <ol class="steps">
@@ -675,73 +669,6 @@
                     </figure>
                   </div>
                 </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Συνδέω και δεύτερο υπολογιστή στο ίδιο POS</h3>
-                  <p class="mb-2 text-sm text-muted italic">Ο δεύτερος υπολογιστής «ακούει» τον Device Manager του server.</p>
-                  <ol class="steps">
-                    <li>Στον δεύτερο υπολογιστή ανοίξτε <span class="ui">Παραμετροποίηση συσκευών</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Νέο</span> και φτιάξτε συσκευή με δικό της όνομα (π.χ. EFT PC-05), για να ξεχωρίζει.</li>
-                    <li>Στις <span class="ui">Παράμετροι</span> βάλτε την ίδια διεύθυνση του server (http://IP-του-server:9011) και στο <span class="ui">Όνομα Μηχανής</span> το όνομα του δεύτερου υπολογιστή.</li>
-                    <li>Στην <span class="ui">Παραμετροποίηση E.F.T. POS</span> φτιάξτε τη συσκευή και γι&#x27; αυτόν τον υπολογιστή (Συνδεδεμένο Τερματικό Ναι, Channel 1).</li>
-                    <li>Κόψτε δοκιμαστικό παραστατικό.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Αν βγει σφάλμα «A connection attempt failed… :9011», ανοίξτε την πόρτα 9011 στο firewall του server.</p>
-                  <p class="mt-2.5 text-sm text-muted">Με τον ίδιο τρόπο προσθέτετε όσα τερματικά θέλετε.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ανοίγω την πόρτα 9011 στο firewall του server</h3>
-                  <ol class="steps">
-                    <li>Στον server ανοίξτε <span class="ui">Πίνακας Ελέγχου <span class="arrow" aria-hidden="true">›</span> Windows Defender Firewall <span class="arrow" aria-hidden="true">›</span> Advanced settings</span>.</li>
-                    <li>Δεξί κλικ στο <span class="ui">Inbound Rules <span class="arrow" aria-hidden="true">›</span> New Rule</span>.</li>
-                    <li>Διαλέξτε <span class="ui">Port</span> <span class="arrow" aria-hidden="true">›</span> Next.</li>
-                    <li><span class="ui">TCP</span> και <span class="ui">Specific local ports</span>: 9011 <span class="arrow" aria-hidden="true">›</span> Next.</li>
-                    <li><span class="ui">Allow the connection</span> <span class="arrow" aria-hidden="true">›</span> Next.</li>
-                    <li>Αφήστε επιλεγμένα όλα τα προφίλ <span class="arrow" aria-hidden="true">›</span> Next.</li>
-                    <li>Δώστε όνομα (π.χ. Epsilon Device Manager) <span class="arrow" aria-hidden="true">›</span> Finish.</li>
-                  </ol>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/eft-7.png" aria-label="Μεγέθυνση εικόνας"><img src="img/eft-7.png" alt="Ανοίγω την πόρτα 9011 στο firewall του server" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Δηλώνω οθόνη πελάτη</h3>
-                  <ol class="steps">
-                    <li>Δηλώστε την οθόνη στις συσκευές: <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Λοιπά <span class="arrow" aria-hidden="true">›</span> Συσκευές</span>.</li>
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Λιανική/Εστιατόριο <span class="arrow" aria-hidden="true">›</span> Λιανική (POS) <span class="arrow" aria-hidden="true">›</span> Σταθμός Εργασίας</span> <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Συσκευές</span>.</li>
-                    <li>Βάλτε την οθόνη στο <span class="ui">Οθόνη Πελάτη 1</span> (ή <span class="ui">Οθόνη Πελάτη 2</span>) <span class="arrow" aria-hidden="true">›</span> Αποθήκευση.</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Μοντέλο</th><th>Συμβατό με</th></tr></thead>
-                      <tbody>
-                        <tr><td><b class="font-bold text-accent-ink">LD240A-U</b></td><td>Γρήγορη καταχώρηση και Retail Touch</td></tr>
-                        <tr><td><b class="font-bold text-accent-ink">POSIFLEX 2600</b></td><td>Γρήγορη καταχώρηση και Retail Touch</td></tr>
-                        <tr><td><b class="font-bold text-accent-ink">NCR2200</b></td><td>Retail Touch</td></tr>
-                        <tr><td><b class="font-bold text-accent-ink">VFDID220</b></td><td>Retail Touch</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="mt-2.5 text-sm text-muted">Οι περισσότερες οθόνες πελάτη (poll display) είναι plug &amp; play.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω το συρτάρι χρημάτων</h3>
-                  <ol class="steps">
-                    <li>Στην κονσόλα του σταθμού εργασίας βρείτε την ενέργεια <span class="ui">Άνοιγμα Συρταριού</span> (Ενέργεια: Περιφερειακά) και φέρτε την στην επιφάνεια της οθόνης Retail Touch.</li>
-                    <li>Στις παραμέτρους του συρταριού δηλώστε τον driver του θερμικού εκτυπωτή.</li>
-                    <li>Στο <span class="ui">Escape Sequence</span> βάλτε #27;#112;#0;#50;#250.</li>
-                    <li>Για να ανοίγει μόνο του στα μετρητά, βάλτε την ενέργεια <span class="ui">Άνοιγμα Συρταριού</span> να εκτελείται στην έκδοση των μετρητών. Τα μετρητά είναι σειριακές ενέργειες:
-                      <ul>
-                        <li>Συνολική Πληρωμή</li>
-                        <li>Αρίθμηση Παραστατικού</li>
-                        <li>Εκτύπωση Παραστατικού</li>
-                        <li>Άνοιγμα Συρταριού</li>
-                        <li>Κλείσιμο Εγγράφου και Άνοιγμα Νέου</li>
-                      </ul>
-                    </li>
-                  </ol>
-                  <p class="mt-2.5 text-sm text-muted">Το συρτάρι συνδέεται πάντα στον θερμικό εκτυπωτή. Το escape sequence είναι generic και παίζει σχεδόν με όλα τα συρτάρια.</p>
-                </article>
               </div>
             </div></div></div>
           </div>
@@ -750,37 +677,14 @@
 
       <section class="mb-9" id="mydata" data-manual>
         <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
-          <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">myDATA, Πάροχος &amp; Λογιστική</h2>
-          <label class="sec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" autocomplete="off" data-sec-q aria-label="Αναζήτηση σε: myDATA, Πάροχος &amp; Λογιστική"></label>
-          <button type="button" class="pill-btn rounded-lg" data-toggle-all>Άνοιγμα όλων</button>
+          <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">myDATA &amp; Λογιστική</h2>
         </div>
-        <p class="sec-empty" data-sec-empty hidden>Δεν βρέθηκε τίποτα σε αυτή την ενότητα.</p>
         <div class="overflow-hidden rounded-card border border-line">
 
-          <div class="acc" id="aade" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">myDATA και πάροχος</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="aade" data-cat data-biz="retail wholesale accounting hotel">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Επαλήθευση σειριακού αριθμού</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω τους κωδικούς myDATA και παρόχου</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Εταιρίες</span>.</li>
-                    <li>Κάντε διπλό κλικ στην εταιρία.</li>
-                    <li>Πηγαίνετε στο tab <span class="ui">Παράμετροι ΑΑΔΕ – Παρόχου</span>.</li>
-                    <li>Συμπληρώστε τους κωδικούς <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 text-sm text-muted">Εναλλακτικά: από τον νέο <span class="ui">Οδηγό εγκατάστασης Pylon</span> ή από <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Ηλεκτρονικά βιβλία myDATA <span class="arrow" aria-hidden="true">›</span> Εύκολος οδηγός εγκατάστασης myDATA</span>.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ τον πάροχο (επαλήθευση)</h3>
-                  <p class="mb-2 text-sm text-muted italic">Χωρίς αυτό ο πάροχος δεν στέλνει τίποτα.</p>
-                  <ol class="steps">
-                    <li>Κάντε την επαλήθευση του σειριακού αριθμού (δείτε την επόμενη οδηγία).</li>
-                    <li>Γυρίστε στην εταιρία <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Παράμετροι ΑΑΔΕ – Παρόχου</span>.</li>
-                    <li>Πατήστε <span class="ui">Εύρεση</span>. Οι κωδικοί συμπληρώνονται μόνοι τους.</li>
-                    <li>Πατήστε <span class="ui">Έλεγχος σύνδεσης</span>.</li>
-                  </ol>
-                </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Επαληθεύω τον σειριακό αριθμό</h3>
                   <p class="mb-2 text-sm text-muted italic">Υποχρεωτικό από 01/04/2026, από την έκδοση 25.03.14. Γίνεται μόνο στον application server, με χρήστη admin.</p>
@@ -796,62 +700,11 @@
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Ανοίγει μόνος του ο οδηγός για μαζική δημιουργία Service Account. Στο <span class="ui">Action Center <span class="arrow" aria-hidden="true">›</span> Σχετικά</span> το Status γράφει <span class="ui">Verified</span> και ο Owner έχει το email του myAccount.</p>
                   <p class="mt-2.5 text-sm text-muted">Φτιάχνεται δωρεάν συνδρομή στο myAccount χωρίς λήξη και ένας χρήστης Service Account (API USER) για τα API της Epsilon (Epsilon Digital, Epsilon Messaging κ.λπ.).</p>
                 </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω Service Accounts για τις συνδρομές</h3>
-                  <p class="mb-2 text-sm text-muted italic">Από 01/04/2026 η σύνδεση στα API της Epsilon γίνεται μόνο με Service Account. Όπου υπάρχει email και κωδικός, πρέπει να αντικατασταθούν.</p>
-                  <ol class="steps">
-                    <li>Ο οδηγός ανοίγει μετά την επαλήθευση. Αλλιώς: <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Για Προχωρημένους <span class="arrow" aria-hidden="true">›</span> Εργασίες <span class="arrow" aria-hidden="true">›</span> Εργασίες Subscriptions</span>.</li>
-                    <li>Στο <span class="ui">Company Base Service Account</span> πατήστε <span class="ui">Δημιουργία Service Account</span>, ή <span class="ui">Επιλογή Από Υπάρχοντες Λογ/σμούς</span> για να ορίσετε υπάρχοντα.</li>
-                    <li>Στο <span class="ui">Myaccount Subscriptions</span>, σε κάθε συνδρομή πατήστε <span class="ui">Δημιουργία</span> για νέο Service Account ή <span class="ui">Έλεγχος &amp; Αντικατάσταση</span> για να ελέγξετε τον υπάρχοντα.</li>
-                  </ol>
-                  <p class="mt-2.5 text-sm text-muted">Όπου ήδη υπάρχει Χρήστης API δεν χρειάζεται τίποτα: μετράει ως Service Account. Η είσοδος στο myAccount μέσα από την εφαρμογή γίνεται ακόμα με email και κωδικό.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω έναν τύπο παραστατικού για το myDATA</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε τον <span class="ui">τύπο παραστατικού</span> <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Παράμετροι</span>.</li>
-                    <li><span class="ui">Τρόπος ενημέρωσης:</span> διαλέξτε <span class="ui">Ακολουθεί την παραμετροποίηση</span>.</li>
-                    <li>Διαλέξτε τον <span class="ui">κωδικό myDATA</span> του παραστατικού.</li>
-                    <li>Στο <span class="ui">Προτεινόμενος χαρακτηρισμός</span> βάλτε χαρακτηρισμό Ε3 και κατηγορία (π.χ. εμπορεύματα).</li>
-                    <li>Αν είναι τιμολόγιο–δελτίο αποστολής, τσεκάρετε <span class="ui">Διακίνηση ποσότητας</span>.</li>
-                    <li><span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω μια σειρά να στέλνει στον πάροχο</h3>
-                  <ol class="steps">
-                    <li>Στον <span class="ui">τύπο παραστατικού</span> βάλτε τρόπο ενημέρωσης <span class="ui">Κανένας</span>.</li>
-                    <li>Ανοίξτε τη <span class="ui">σειρά</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Φόρμες εκτύπωσης</span>.</li>
-                    <li><span class="ui">Αποστολή:</span> διαλέξτε <span class="ui">Πάροχος ηλεκτρονικής τιμολόγησης</span>.</li>
-                    <li>Διαλέξτε εκτυπωτή και φόρμα του παρόχου.</li>
-                    <li><span class="ui">Αντίγραφα: 1</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ανοίγει μόνη της η οθόνη πελάτη λιανικής</h3>
-                  <p class="mb-2 text-sm text-muted italic">Για πελάτες με Λιανική = Ναι: στην αποθήκευση παραστατικού που πάει στον πάροχο, ανοίγει οθόνη για να βρείτε ή να γράψετε τον πελάτη λιανικής και να του σταλεί το παραστατικό.</p>
-                  <ol class="steps">
-                    <li>Στην εταιρία <span class="arrow" aria-hidden="true">›</span> <span class="ui">Παράμετροι myData / Παρόχου</span> βάλτε <span class="ui">Αυτόματο Άνοιγμα Οθόνης Επιλογής Πελάτη Λιανικής</span>: Ναι.</li>
-                    <li>Στην καρτέλα του πελάτη βάλτε <span class="ui">Λιανική</span>: Ναι.</li>
-                    <li>Ανοίξτε τη σειρά <span class="arrow" aria-hidden="true">›</span> <span class="ui">Λοιπά <span class="arrow" aria-hidden="true">›</span> myDATA/Πάροχος</span> και στο <span class="ui">Τύποι Ενημέρωσης Παρόχου</span> διαλέξτε τους τρόπους αποστολής (Email, SMS, Viber).</li>
-                    <li>Αποθήκευση.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Στην αποθήκευση ανοίγει η οθόνη <span class="ui">Πελάτες Λιανικής</span> (Αναζήτηση / Δημιουργία) και το παραστατικό στέλνεται με τον τρόπο που έχει ο πελάτης.</p>
-                  <p class="mt-2.5 text-sm text-muted">Το email φεύγει από λογαριασμό του Epsilon Digital και ως αποστολέας φαίνεται η επωνυμία της εταιρίας στο Epsilon Digital.</p>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/ret-1.png" aria-label="Μεγέθυνση εικόνας"><img src="img/ret-1.png" alt="Ανοίγει μόνη της η οθόνη πελάτη λιανικής" loading="lazy" decoding="async"></button>
-                    </figure>
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/ret-2.png" aria-label="Μεγέθυνση εικόνας"><img src="img/ret-2.png" alt="Ανοίγει μόνη της η οθόνη πελάτη λιανικής" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
               </div>
             </div></div></div>
           </div>
 
-          <div class="acc" id="deltio" data-cat>
+          <div class="acc" id="deltio" data-cat data-biz="retail wholesale">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Ψηφιακό δελτίο (Β΄ φάση διακίνησης)</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <p class="mb-3.5 text-sm text-muted">Οι καταστάσεις με τη σειρά: Καταχωρημένο <span class="arrow" aria-hidden="true">›</span> Σε μεταφορά <span class="arrow" aria-hidden="true">›</span> Παραδόθηκε από μεταφορέα <span class="arrow" aria-hidden="true">›</span> Ολοκληρώθηκε. Η διαβίβαση της Β΄ φάσης είναι προαιρετική ως 30/04/2026 και υποχρεωτική από 01/05/2026.</p>
@@ -976,24 +829,6 @@
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Στη σύνοψη, αντισυμβαλλόμενος είναι αυτός που παραλαμβάνει και ο τιμολογούμενος πελάτης φαίνεται με ρόλο Παραλήπτη. Η σύνδεση τιμολογίου–δελτίου φαίνεται στο tab <span class="ui">Σχετιζόμενα Παραστατικά</span> (Συνδεμένο με).</p>
                 </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Συγκεντρωτικό δελτίο αποστολής 9.2 (πώληση επί αυτοκινήτου)</h3>
-                  <p class="mb-2 text-sm text-muted italic">Όταν το όχημα φεύγει με αγαθά για πολλούς πελάτες. Συμφωνήστε πρώτα με τον λογιστή.</p>
-                  <ol class="steps">
-                    <li>Φτιάξτε σειρά με <span class="ui">Τύπο Τιμολογίου ΑΑΔΕ</span>: 9.2 Συγκεντρωτικό Δελτίο Αποστολής (συνήθως στην αποθήκη).</li>
-                    <li>Καταχωρήστε το με όλα τα αγαθά του οχήματος. ΑΦΜ λήπτη: 000000000, στοιχεία λήπτη και διεύθυνση παράδοσης: N/A.</li>
-                    <li>Διαβιβάστε <span class="arrow" aria-hidden="true">›</span> <span class="ui">Διαχείριση Σύνοψης <span class="arrow" aria-hidden="true">›</span> Για Προχωρημένους <span class="arrow" aria-hidden="true">›</span> Ψηφιακό Δελτίο <span class="arrow" aria-hidden="true">›</span> Σε Μεταφορά</span> <span class="arrow" aria-hidden="true">›</span> συμπληρώστε τα στοιχεία <span class="arrow" aria-hidden="true">›</span> <span class="ui">Έναρξη Διακίνησης</span>.</li>
-                    <li>Σε κάθε πελάτη εκδώστε δελτίο <span class="ui">9.1</span> (ή τιμολόγιο με διακίνηση) συνδεδεμένο με το 9.2:
-                      <ul>
-                        <li>με μετασχηματισμό: βάλτε στοιχεία συναλλασσομένου και αποστολής και κρατήστε μόνο τα είδη του πελάτη</li>
-                        <li>ή με <span class="ui">Σχετιζόμενα Παραστατικά Χειροκίνητα</span>, με <span class="ui">Προορισμός</span>: Αρχικό</li>
-                      </ul>
-                    </li>
-                    <li>Διαβιβάστε κάθε 9.1.</li>
-                    <li>Όταν τελειώσουν οι παραδόσεις, στο 9.2 πατήστε <span class="ui">Ψηφιακό Δελτίο <span class="arrow" aria-hidden="true">›</span> Παράδοση</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Το 9.1 δεν διαβιβάζεται αν δεν έχει συνδεθεί με 9.2 που έχει ήδη διαβιβαστεί.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Παραλαμβάνω δελτίο ως παραλήπτης</h3>
                   <ol class="steps">
                     <li>Σκανάρετε το QR του δελτίου από το κινητό.</li>
@@ -1014,29 +849,6 @@
                     <li>Κάντε λήψη συνόψεων.</li>
                   </ol>
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Η κατάσταση διακίνησης γίνεται Απορριφθείσα.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Δηλώνω πλεόνασμα ή έλλειμμα (10.1)</h3>
-                  <p class="mb-2 text-sm text-muted italic">Μέσα σε 15 ημέρες από τη διακίνηση. Συμφωνήστε πρώτα με τον λογιστή.</p>
-                  <ol class="steps">
-                    <li>Καταχωρήστε το δελτίο παραλαβής και αντιστοιχίστε το με τη σύνοψη του εκδότη.</li>
-                    <li>Φτιάξτε σειρά πλεονάσματος ή ελλείμματος με <span class="ui">Τύπο Τιμολογίου ΑΑΔΕ</span>: 10.1 Δελτίο Ποσοτικής Παραλαβής Συσχετιζόμενο.</li>
-                    <li>Μόνο για έλλειμμα: στη σειρά <span class="arrow" aria-hidden="true">›</span> <span class="ui">Πρόσθετα 2</span> ενεργοποιήστε <span class="ui">Αρνητικές Γραμμές</span>.</li>
-                    <li>Καταχωρήστε το 10.1 με ποσότητα μόνο τη διαφορά.</li>
-                    <li>Συνδέστε το με το αρχικό δελτίο παραλαβής (μετασχηματισμός ή <span class="ui">Σχετιζόμενα Παραστατικά Χειροκίνητα</span> με <span class="ui">Προορισμός</span>: Αρχικό).</li>
-                    <li>Διαβιβάστε.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Το 10.1 και το 10.2 δεν ακυρώνονται, ούτε στην ΑΑΔΕ ούτε στον πάροχο.</p>
-                  <p class="mt-2.5 text-sm text-muted">Τα υπόλοιπα αποθήκης ενημερώνονται ανάλογα με τους τύπους κίνησης του τύπου παραστατικού της σειράς.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Παραλαμβάνω χωρίς δελτίο (10.2)</h3>
-                  <p class="mb-2 text-sm text-muted italic">Όταν δεν υπάρχει δελτίο αποστολής, π.χ. από μη υπόχρεο, από το εξωτερικό ή με τίτλο κτήσης.</p>
-                  <ol class="steps">
-                    <li>Φτιάξτε σειρά με <span class="ui">Τύπο Τιμολογίου ΑΑΔΕ</span>: 10.2 Δελτίο Ποσοτικής Παραλαβής Μη Συσχετιζόμενο.</li>
-                    <li>Καταχωρήστε το δελτίο με τις ποσότητες που παραλάβατε.</li>
-                    <li>Διαβιβάστε.</li>
-                  </ol>
                 </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ακυρώνω ψηφιακό δελτίο</h3>
@@ -1075,7 +887,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="logistiki" data-cat>
+          <div class="acc" id="logistiki" data-cat data-biz="retail wholesale accounting">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Λογιστική</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1093,50 +905,11 @@
                   <p class="mt-2.5 text-sm text-muted">Με <span class="ui">Online Accounting</span> πατήστε <span class="ui">Εκτέλεση και ανέβασμα</span> αντί για Εκτέλεση.</p>
                 </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ την ενσωματωμένη λογιστική</h3>
-                  <p class="mb-2 text-sm text-muted italic">Γίνεται μία φορά.</p>
-                  <ol class="steps">
-                    <li><span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Λογιστική <span class="arrow" aria-hidden="true">›</span> Λογιστική <span class="arrow" aria-hidden="true">›</span> Εισαγωγή δεδομένων παραμετροποίησης</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Επόμενο</span> <span class="arrow" aria-hidden="true">›</span> εισαγωγή.</li>
-                    <li><span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Εταιρίες</span> <span class="arrow" aria-hidden="true">›</span> εταιρία <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Λογιστική</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Ενσωματωμένη λογιστική: Ναι</span>. Διαλέξτε <span class="ui">Σύγχρονα</span> ή <span class="ui">Ασύγχρονα</span> και τσεκάρετε <span class="ui">Εξαίρεση ακυρωμένων</span>.</li>
-                    <li><span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Χρήσεις</span> <span class="arrow" aria-hidden="true">›</span> χρήση <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Λογιστική</span> <span class="arrow" aria-hidden="true">›</span> διαλέξτε <span class="ui">κατηγορία βιβλίων</span> και <span class="ui">λογιστικό σχέδιο</span>.</li>
-                    <li>Σε κάθε <span class="ui">τύπο παραστατικού</span> <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Λογιστική</span>:
-                      <ul>
-                        <li><span class="ui">Τρόπος ενημέρωσης:</span> Ακολουθεί την παραμετροποίηση</li>
-                        <li><span class="ui">Πρότυπο γέφυρας:</span> διαλέξτε το σωστό πρότυπο</li>
-                      </ul>
-                    </li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Κάθε νέο παραστατικό φτιάχνει μόνο του το λογιστικό άρθρο.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ένα άρθρο ανά ημέρα αντί για ένα ανά παραστατικό</h3>
-                  <ol class="steps">
-                    <li>Στον <span class="ui">τύπο παραστατικού</span> <span class="arrow" aria-hidden="true">›</span> tab <span class="ui">Λογιστική</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Τρόπος ενημέρωσης: Κανένας</span>.</li>
-                    <li>Διαλέξτε <span class="ui">ομαδοποίηση</span> (π.χ. ημερομηνία + σειρά).</li>
-                    <li>Τρέξτε <span class="ui">Κινήσεις <span class="arrow" aria-hidden="true">›</span> Εργασίες <span class="arrow" aria-hidden="true">›</span> Λογιστική <span class="arrow" aria-hidden="true">›</span> Ενημέρωση λογιστικής</span>, ή βάλτε το σε <span class="ui">χρονοπρογραμματιστή</span>.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ελέγχω τι άρθρο θα βγάλει ένα παραστατικό</h3>
                   <ol class="steps">
                     <li>Ανοίξτε το παραστατικό.</li>
                     <li>Πατήστε <span class="ui">Ενέργειες <span class="arrow" aria-hidden="true">›</span> Στοιχεία λογιστικής</span>.</li>
                     <li>Στις <span class="ui">γραμμές</span> βλέπετε ποιους λογαριασμούς θα χρησιμοποιήσει. Στα <span class="ui">παραγόμενα άρθρα</span> βλέπετε αν φτιάχτηκε.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Διορθώνω λάθος λογαριασμό</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Κινήσεις <span class="arrow" aria-hidden="true">›</span> Γέφυρα λογιστικής <span class="arrow" aria-hidden="true">›</span> Πρότυπα</span> <span class="arrow" aria-hidden="true">›</span> το πρότυπο (π.χ. Τιμολόγιο πώλησης).</li>
-                    <li>Βρείτε τη <span class="ui">γραμμή</span> με τον λάθος λογαριασμό και δείτε από ποιο <span class="ui">πρόθεμα</span> τον παίρνει.</li>
-                    <li>Διορθώστε το πρόθεμα εκεί που βρίσκεται:
-                      <ul>
-                        <li>στη <span class="ui">λογιστική κατηγορία του είδους</span> (πρόθεμα πωλήσεων, πρόθεμα 01)</li>
-                        <li>στον <span class="ui">τύπο παραστατικού</span> <span class="arrow" aria-hidden="true">›</span> tab Λογιστική (πρόθεμα 1)</li>
-                        <li>στο <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> ΦΠΑ</span> (προθέματα ΦΠΑ)</li>
-                      </ul>
-                    </li>
-                    <li>Κάντε <span class="ui">refresh</span> στο παραστατικό και ξαναελέγξτε.</li>
                   </ol>
                 </article>
               </div>
@@ -1148,13 +921,10 @@
       <section class="mb-9" id="kalypso" data-manual>
         <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
           <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">Kalypso</h2>
-          <label class="sec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" autocomplete="off" data-sec-q aria-label="Αναζήτηση σε: Kalypso"></label>
-          <button type="button" class="pill-btn rounded-lg" data-toggle-all>Άνοιγμα όλων</button>
         </div>
-        <p class="sec-empty" data-sec-empty hidden>Δεν βρέθηκε τίποτα σε αυτή την ενότητα.</p>
         <div class="overflow-hidden rounded-card border border-line">
 
-          <div class="acc" id="kal-setup" data-cat>
+          <div class="acc" id="kal-setup" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Αρχική παραμετροποίηση</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <p class="mb-3.5 text-sm text-muted">Κάντε τα βήματα με αυτή τη σειρά: κατηγορίες <span class="arrow" aria-hidden="true">›</span> μονάδες μέτρησης <span class="arrow" aria-hidden="true">›</span> πρώτες ύλες <span class="arrow" aria-hidden="true">›</span> προμηθευτές <span class="arrow" aria-hidden="true">›</span> Extras.</p>
@@ -1249,7 +1019,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-recipes" data-cat>
+          <div class="acc" id="kal-recipes" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Συνταγές</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <p class="mb-3.5 text-sm text-muted">Η συνταγή συνδέει το είδος που πουλιέται στο Touch POS με τα συστατικά του και το κόστος τους.</p>
@@ -1305,7 +1075,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-stock" data-cat>
+          <div class="acc" id="kal-stock" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Απογραφή και τιμολόγια αγορών</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1374,7 +1144,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-fb" data-cat>
+          <div class="acc" id="kal-fb" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Food Cost, αποκλίσεις, ελλείψεις</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1456,7 +1226,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-production" data-cat>
+          <div class="acc" id="kal-production" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Παραγωγή</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1528,13 +1298,12 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-daily" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Καθημερινή λειτουργία και τελικός έλεγχος</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="kal-daily" data-cat data-biz="restaurant">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Καθημερινή λειτουργία</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Τι πρέπει να καταχωρεί η επιχείρηση κάθε μέρα</h3>
-                  <p class="mb-2 text-sm text-muted italic">Εξηγήστε το στην επιχείρηση κατά την παράδοση.</p>
                   <ol class="steps">
                     <li><span class="ui">Τιμολόγια αγορών</span>: όλα όσα αφορούν το F&amp;B.</li>
                     <li><span class="ui">Γεύματα προσωπικού</span>: όλα, με το στοιχείο αυτοπαράδοσης.</li>
@@ -1543,31 +1312,11 @@
                   </ol>
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Χωρίς σωστή καθημερινή καταχώρηση, το F&amp;B, το Food Cost και τα αποθέματα δεν είναι αξιόπιστα.</p>
                 </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Τελικός έλεγχος πριν την παράδοση</h3>
-                  <ol class="steps">
-                    <li>Ομάδα «Πρώτες Ύλες» και υποκατηγορίες.</li>
-                    <li>Μονάδες μέτρησης.</li>
-                    <li>Πρώτες ύλες ανοιγμένες και ρυθμισμένες.</li>
-                    <li>Προμηθευτές.</li>
-                    <li>Extras και παρατηρήσεις.</li>
-                    <li>Συνταγές και συστατικά.</li>
-                    <li>Συνταγολόγηση και καταχώρηση στα Extras.</li>
-                    <li>Απογραφή.</li>
-                    <li>Τιμολόγια αγορών καταχωρημένα και ελεγμένα.</li>
-                    <li>Έναρξη πωλήσεων και παρακολούθηση F&amp;B.</li>
-                    <li>Food Cost.</li>
-                    <li>Απόκλιση αναλώσεων.</li>
-                    <li>Παραγγελία ελλείψεων.</li>
-                    <li>Δημιουργία και ολοκλήρωση εντολών παραγωγής.</li>
-                    <li>Εξήγηση των καθημερινών κινήσεων στην επιχείρηση.</li>
-                  </ol>
-                </article>
               </div>
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-b" data-cat>
+          <div class="acc" id="kal-b" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Β΄ φάση: παραλαβές και δελτία</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1621,7 +1370,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-fb2" data-cat>
+          <div class="acc" id="kal-fb2" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">F&amp;B: συνταγές, αναλώσεις, food cost</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1674,7 +1423,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-pos" data-cat>
+          <div class="acc" id="kal-pos" data-cat data-biz="restaurant">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Ταμείο: προείσπραξη, ελάχιστη κατανάλωση, vouchers</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -1722,8 +1471,8 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="kal-support" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Υποστήριξη και προβλήματα</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="kal-support" data-cat data-biz="restaurant">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Προβλήματα</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
@@ -1731,7 +1480,7 @@
                   <ol class="steps">
                     <li>Ανοίξτε τον φάκελο του Kalypso <span class="arrow" aria-hidden="true">›</span> φάκελος <span class="ui">Logs</span>.</li>
                     <li>Ανοίξτε το αρχείο της ημέρας και βρείτε την ώρα του προβλήματος.</li>
-                    <li>Αν δεν το λύσετε, στείλτε το σφάλμα και την ώρα στο ticket.</li>
+                    <li>Αν δεν το λύσετε, στείλτε το σφάλμα και την ώρα στην υποστήριξη.</li>
                   </ol>
                 </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
@@ -1742,14 +1491,6 @@
                   </ol>
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Βγαίνει απόδειξη και το τραπέζι κλείνει κανονικά.</p>
                 </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Πριν αναβαθμίσω πελάτη στη νέα έκδοση</h3>
-                  <ol class="steps">
-                    <li>Ελέγξτε στο <span class="ui">CRM</span> ότι οι <span class="ui">άδειες kiosk</span> του πελάτη είναι σωστές.</li>
-                    <li>Πείτε στους πελάτες με POS που ανοίγει γέφυρα με κουμπί να την ανοίγουν <span class="ui">πριν το κλείσιμο ημέρας</span>.</li>
-                    <li>Αν ο πελάτης έχει Pylon, μην ενεργοποιήσετε <span class="ui">tips από POS</span> προς το παρόν.</li>
-                  </ol>
-                </article>
               </div>
             </div></div></div>
           </div>
@@ -1759,109 +1500,13 @@
       <section class="mb-9" id="hotel" data-manual>
         <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
           <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">Ξενοδοχειακό</h2>
-          <label class="sec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" autocomplete="off" data-sec-q aria-label="Αναζήτηση σε: Ξενοδοχειακό"></label>
-          <button type="button" class="pill-btn rounded-lg" data-toggle-all>Άνοιγμα όλων</button>
         </div>
-        <p class="sec-empty" data-sec-empty hidden>Δεν βρέθηκε τίποτα σε αυτή την ενότητα.</p>
         <div class="overflow-hidden rounded-card border border-line">
 
-          <div class="acc" id="hot-install" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Εγκατάσταση και βάση δεδομένων</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="hot-hotel" data-cat data-biz="hotel">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Housekeeping</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Διαλέγω ποιο setup θα κατεβάσω</h3>
-                  <ol class="steps">
-                    <li>Από το site κατεβάσματος υπάρχουν δύο εκδόσεις:
-                      <ul>
-                        <li><span class="ui">Lite:</span> πιο ελαφρύ, χρειάζεται SQL Server που είναι ήδη εγκατεστημένος</li>
-                        <li><span class="ui">Πλήρες:</span> περιλαμβάνει και τον SQL Server</li>
-                      </ul>
-                    </li>
-                    <li>Σε νέα εγκατάσταση χωρίς SQL πάρτε το <span class="ui">πλήρες</span>. Σε αναβάθμιση δεν χρειάζεται να ξαναστηθεί η βάση.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω τη βάση και τον χρήστη SQL</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε τον SQL Management Studio στον server <span class="arrow" aria-hidden="true">›</span> <span class="ui">New Database</span> <span class="arrow" aria-hidden="true">›</span> δώστε όνομα.</li>
-                    <li>Φτιάξτε χρήστη με <span class="ui">SQL authentication</span> (όνομα και κωδικό).</li>
-                    <li>Δώστε στον χρήστη δικαιώματα στη βάση (<span class="ui">db_owner</span>).</li>
-                    <li>Στην εφαρμογή ορίστε τη σύνδεση με τη βάση (server, βάση, χρήστης, κωδικός).</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Στήνω τον application server και τα τερματικά</h3>
-                  <ol class="steps">
-                    <li>Στον server εγκαταστήστε και ξεκινήστε την υπηρεσία του <span class="ui">application server</span>.</li>
-                    <li>Ανοίξτε στο firewall του server τις <span class="ui">πόρτες</span> της εφαρμογής και του SQL, ώστε να τον βλέπουν τα τερματικά.</li>
-                    <li>Στα τερματικά, στην εγκατάσταση διαλέξτε τη σύνδεση <span class="ui">από application server</span> και γράψτε την <span class="ui">IP του server</span>.</li>
-                    <li>Τσεκάρετε την <span class="ui">αυτόματη αναβάθμιση</span> στα τερματικά.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Αν δεν τσεκάρετε την αυτόματη αναβάθμιση, ο χρήστης πρέπει να κάνει δεξί κλικ στη συντόμευση <span class="arrow" aria-hidden="true">›</span> έλεγχος ενημερώσεων.</p>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Όταν ανεβάζετε νέα έκδοση στον server, τα τερματικά την εντοπίζουν μέσα σε λίγα λεπτά και αναβαθμίζονται μόνα τους.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ανοίγω πρώτη φορά την εφαρμογή</h3>
-                  <ol class="steps">
-                    <li>Γράψτε την <span class="ui">άδεια χρήσης</span> του πελάτη και ενεργοποιήστε.</li>
-                    <li>Στον οδηγό δημιουργίας εταιρίας συμπληρώστε <span class="ui">επωνυμία</span>, <span class="ui">ΑΦΜ</span>, <span class="ui">νομική μορφή</span>, <span class="ui">καθεστώς ΦΠΑ</span> (συνήθως κανονικό), διευθύνσεις και τηλέφωνα <span class="arrow" aria-hidden="true">›</span> <span class="ui">Επόμενο</span>.</li>
-                    <li>Ορίστε τη <span class="ui">διαχειριστική περίοδο</span> (π.χ. 1/1–31/12).</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω την αρχική οθόνη και τις λίστες</h3>
-                  <ol class="steps">
-                    <li>Πάνω δεξιά, στον χρήστη, διαλέξτε <span class="ui">εμφάνιση</span> και <span class="ui">μενού</span> (ribbon ή κλασικό).</li>
-                    <li>Στην αρχική οθόνη προσθέστε τις λίστες που θέλετε (π.χ. αφίξεις, αναχωρήσεις) με drag &amp; drop.</li>
-                    <li>Στις λίστες: δεξί κλικ για <span class="ui">ομαδοποίηση</span> και επιλογή στηλών. Αποθηκεύστε τη διάταξη, κάντε <span class="ui">εξαγωγή</span> σε Excel.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Η εμφάνιση αποθηκεύεται ανά χρήστη και ανά υπολογιστή.</p>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="hot-hotel" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Ξενοδοχείο, τύποι δωματίων και δωμάτια</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω τύπους δωματίων</h3>
-                  <ol class="steps">
-                    <li>Στον οδηγό ξενοδοχείου (ή <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο</span>) φτιάξτε τους <span class="ui">τύπους δωματίων</span> (π.χ. Standard, Superior, Σουίτα).</li>
-                    <li>Για κάθε τύπο ορίστε <span class="ui">μέγιστο αριθμό ατόμων</span>, π.χ. Standard: έως 2, Superior: έως 3.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Αν ο τύπος χωράει 2 άτομα, η εφαρμογή δεν θα σας αφήσει να βάλετε 3 σε κράτηση.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω ορόφους και δωμάτια (γρήγορα με αντιγραφή)</h3>
-                  <ol class="steps">
-                    <li>Φτιάξτε τους <span class="ui">ορόφους</span> (και πτέρυγες, αν υπάρχουν).</li>
-                    <li>Φτιάξτε το πρώτο δωμάτιο (π.χ. 101, Standard, 1ος όροφος).</li>
-                    <li>Επιλέξτε το <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αντιγραφή</span> <span class="arrow" aria-hidden="true">›</span> γράψτε τα νέα νούμερα χωρισμένα με κόμμα (π.χ. 102,103,104) <span class="arrow" aria-hidden="true">›</span> <span class="ui">Εκτέλεση</span>.</li>
-                    <li>Αλλάξτε όσα διαφέρουν (π.χ. όροφο ή τύπο).</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Δημιουργούνται όλα τα δωμάτια με τα ίδια στοιχεία.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω connecting δωμάτια</h3>
-                  <ol class="steps">
-                    <li>Φτιάξτε ξεχωριστό <span class="ui">τύπο δωματίου</span> για το connecting (π.χ. «Connecting Standard+Superior»).</li>
-                    <li>Φτιάξτε δωμάτιο με αυτόν τον τύπο (π.χ. «102-103») και δηλώστε από ποια δωμάτια <span class="ui">αποτελείται</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Ρωτήστε τον λογιστή αν το τέλος ανθεκτικότητας χρεώνεται μία ή δύο φορές για connecting.</p>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Αν πουληθεί το connecting, κλείνουν και τα δύο δωμάτια. Αν πουληθεί το ένα, κλείνει το connecting.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ορίζω διατροφή, πακέτα και ώρες γευμάτων</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο <span class="arrow" aria-hidden="true">›</span> Πλάνα και τύποι διατροφής</span>.</li>
-                    <li>Φτιάξτε τα πλάνα: <span class="ui">BB</span> (πρωινό), <span class="ui">HB</span> (πρωινό + δείπνο), <span class="ui">FB</span> (+ γεύμα), <span class="ui">All Inclusive</span>.</li>
-                    <li>Στο All Inclusive προσθέστε ως συστατικό και την <span class="ui">υπηρεσία All Inclusive</span>, για να μπαίνει στη σωστή κατηγορία εσόδου.</li>
-                    <li>Ορίστε <span class="ui">ώρες γευμάτων</span> (π.χ. πρωινό 7–11). Έτσι υπολογίζονται σωστά τα γεύματα την ημέρα άφιξης και αναχώρησης.</li>
-                  </ol>
-                </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω housekeeping (καμαριέρες)</h3>
                   <ol class="steps">
@@ -1875,65 +1520,10 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-services" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Υπηρεσίες, φόροι και επιχειρηματικές μονάδες</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="hot-docs" data-cat data-biz="hotel">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Τιμολόγηση γκρουπ</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω υπηρεσίες με ΦΠΑ και λογιστική κατηγορία</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Αποθήκη <span class="arrow" aria-hidden="true">›</span> Υπηρεσίες</span>.</li>
-                    <li>Για κάθε έσοδο φτιάξτε υπηρεσία (π.χ. Ενοίκιο, Πρωινό, Εστιατόριο, Λάντρι, All Inclusive).</li>
-                    <li>Ορίστε <span class="ui">κατηγορία ΦΠΑ</span> (π.χ. 13% για διαμονή) και <span class="ui">λογιστική κατηγορία</span> (π.χ. έσοδα παροχής υπηρεσιών).</li>
-                    <li>Αν χρειάζεστε άλλη λογιστική κατηγορία, φτιάξτε τη στο <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή εταιρίας</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Οι κατηγορίες και οι λογαριασμοί είναι απόφαση του λογιστή της επιχείρησης. Ζητήστε τις γραπτώς πριν ξεκινήσετε.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ορίζω τέλος ανθεκτικότητας (φόρο διαμονής)</h3>
-                  <ol class="steps">
-                    <li>Φτιάξτε υπηρεσία <span class="ui">Τέλος ανθεκτικότητας</span> με το ποσό ανά δωμάτιο ανά διανυκτέρευση, ανάλογα με την κατηγορία του ξενοδοχείου.</li>
-                    <li>Αν η εταιρία έχει ξενοδοχεία διαφορετικής κατηγορίας, φτιάξτε ξεχωριστή υπηρεσία για καθένα.</li>
-                    <li>Συνδέστε την υπηρεσία με το ξενοδοχείο (επιχειρηματική μονάδα).</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Το τέλος χρεώνεται αυτόματα σε κάθε κράτηση.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω επιχειρηματική μονάδα</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή εταιρίας <span class="arrow" aria-hidden="true">›</span> Επιχειρηματικές μονάδες</span>.</li>
-                    <li>Φτιάξτε μονάδα για κάθε ξενοδοχείο (και για εστιατόριο, bar κ.λπ. αν τα παρακολουθείτε χωριστά).</li>
-                    <li>Συνδέστε στη μονάδα την <span class="ui">υπηρεσία</span> που κινεί.</li>
-                    <li>Αν μια μονάδα σταματά να λειτουργεί, μην τη διαγράφετε. Βγάλτε την <span class="ui">ανενεργή</span> από συγκεκριμένη ημερομηνία.</li>
-                  </ol>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="hot-docs" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Παραστατικά, σειρές και τρόποι πληρωμής</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ελέγχω τις σειρές παραστατικών</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο <span class="arrow" aria-hidden="true">›</span> Σειρές παραστατικών</span>.</li>
-                    <li>Η εφαρμογή έρχεται με έτοιμες σειρές (απόδειξη, τιμολόγιο, πιστωτικό, προκαταβολή). Ελέγξτε ότι είναι <span class="ui">ενεργές</span>.</li>
-                    <li>Σε κάθε σειρά ορίστε <span class="ui">εκτυπωτή</span> και <span class="ui">φόρμα εκτύπωσης</span>.</li>
-                    <li>Αν θέλετε επιπλέον σειρά (π.χ. πιστωτικό επιστροφής), προσθέστε τη από εδώ.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Χωρίς ενεργή σειρά προκαταβολής δεν μπορείτε να καταχωρήσετε είσπραξη σε κράτηση.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ το ανεπίσημο παραστατικό (χρεώσεις στο δωμάτιο)</h3>
-                  <p class="mb-2 text-sm text-muted italic">Για καταναλώσεις που χρεώνονται στο δωμάτιο (π.χ. εστιατόριο) και πληρώνονται αργότερα.</p>
-                  <ol class="steps">
-                    <li>Την ημέρα της κατανάλωσης κόβεται <span class="ui">ανεπίσημο παραστατικό</span> σε ξεχωριστό λογαριασμό.</li>
-                    <li>Την ημέρα της είσπραξης η εφαρμογή κόβει το <span class="ui">επίσημο</span> παραστατικό από τον τύπο παραστατικού.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Ενεργοποιήστε το μόνο αφού το εγκρίνει γραπτώς ο λογιστής.</p>
-                </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω συγκεντρωτική τιμολόγηση (γκρουπ)</h3>
                   <ol class="steps">
@@ -1942,111 +1532,14 @@
                   </ol>
                   <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Βγαίνει ένα παραστατικό για όλες τις κρατήσεις του γκρουπ.</p>
                 </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω τρόπους πληρωμής</h3>
-                  <ol class="steps">
-                    <li>Πρώτα φτιάξτε τους <span class="ui">λογαριασμούς τράπεζας</span> (αν δεν υπάρχουν, δεν εμφανίζονται στη λίστα).</li>
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο <span class="arrow" aria-hidden="true">›</span> Πληρωμές <span class="arrow" aria-hidden="true">›</span> Τρόποι πληρωμής</span>.</li>
-                    <li>Φτιάξτε τρόπο πληρωμής για κάθε περίπτωση (μετρητά, κάρτα, κατάθεση ανά λογαριασμό) και συνδέστε τον με τον αντίστοιχο <span class="ui">εμπορικό τρόπο πληρωμής</span>.</li>
-                    <li>Αν θέλετε να ξεχωρίζουν τα μετρητά υποδοχής από του εστιατορίου, φτιάξτε <span class="ui">χωριστά ταμεία</span> (π.χ. «Μετρητά υποδοχής»).</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Αν μεταφέρετε κρατήσεις μεταξύ ξενοδοχείων, ο τρόπος πληρωμής πρέπει να υπάρχει και στα δύο, αλλιώς η προκαταβολή δεν μεταφέρεται.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω αποστολή παραστατικών με email</h3>
-                  <ol class="steps">
-                    <li>Ορίστε τα <span class="ui">email</span> (π.χ. ξενοδοχείου, λογιστηρίου, χρήστη) και τα στοιχεία αποστολής.</li>
-                    <li>Ορίστε ανά σειρά από ποιο email φεύγει (π.χ. τιμολόγια από το λογιστήριο, αποδείξεις από το ξενοδοχείο).</li>
-                  </ol>
-                </article>
               </div>
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-provider" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Πάροχος, myDATA και δεύτερο ξενοδοχείο</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
+          <div class="acc" id="hot-cm" data-cat data-biz="hotel">
+            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Μεταφορά κράτησης</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ τον πάροχο ηλεκτρονικής τιμολόγησης</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή εταιρίας <span class="arrow" aria-hidden="true">›</span> Εταιρία</span> <span class="arrow" aria-hidden="true">›</span> καρτέλα <span class="ui">Πάροχος ηλεκτρονικής έκδοσης</span>.</li>
-                    <li>Συμπληρώστε <span class="ui">κωδικό</span> και <span class="ui">κλειδί</span> που δίνει ο πάροχος.</li>
-                    <li>Ορίστε <span class="ui">ημερομηνία έναρξης</span> (από ποια μέρα στέλνονται μέσω παρόχου).</li>
-                    <li>Ενεργοποιήστε τον πάροχο <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Αντιστοιχίζω τύπους παραστατικών και χαρακτηρισμούς myDATA</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Κινήσεις <span class="arrow" aria-hidden="true">›</span> Τύποι παραστατικών πωλήσεων</span>.</li>
-                    <li>Σε κάθε τύπο ορίστε τον <span class="ui">τύπο παραστατικού myDATA</span> (π.χ. 1.1 τιμολόγιο, 11.1 απόδειξη).</li>
-                    <li>Ορίστε τον <span class="ui">χαρακτηρισμό εσόδου</span> με έναν από τους δύο τρόπους:
-                      <ul>
-                        <li>σταθερά στον τύπο παραστατικού (π.χ. κατηγορία 1_3, τύπος Ε3 χονδρικής ή λιανικής)</li>
-                        <li>από τη <span class="ui">γραμμή της υπηρεσίας</span>, όταν ένα παραστατικό έχει υπηρεσίες με διαφορετικό χαρακτηρισμό</li>
-                      </ul>
-                    </li>
-                    <li>Αντιστοιχίστε τις <span class="ui">μονάδες μέτρησης</span> με τους κωδικούς της ΑΑΔΕ.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Τους χαρακτηρισμούς τους αποφασίζει ο λογιστής. Ζητήστε τους πριν ενεργοποιήσετε.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω τη φόρμα εκτύπωσης του παρόχου</h3>
-                  <ol class="steps">
-                    <li>Στη σειρά παραστατικού <span class="arrow" aria-hidden="true">›</span> <span class="ui">εκτύπωση</span> <span class="arrow" aria-hidden="true">›</span> διαλέξτε τη <span class="ui">φόρμα του παρόχου</span> (με QR και ΜΑΡΚ).</li>
-                    <li>Ελέγξτε ότι έχει οριστεί σωστός <span class="ui">εκτυπωτής</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Χωρίς τη φόρμα του παρόχου το παραστατικό δεν εκτυπώνεται σωστά.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω δεύτερο ξενοδοχείο</h3>
-                  <ol class="steps">
-                    <li><span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αντιγραφή</span> από το υπάρχον ξενοδοχείο.</li>
-                    <li>Στον οδηγό αλλάξτε όνομα και στοιχεία <span class="arrow" aria-hidden="true">›</span> <span class="ui">Επόμενο</span> μέχρι το τέλος.</li>
-                    <li>Αν είναι <span class="ui">υποκατάστημα</span> με το ίδιο ΑΦΜ, φτιάξτε το υποκατάστημα και ξεχωριστές <span class="ui">σειρές παραστατικών</span> για αυτό.</li>
-                    <li>Προσθέστε δωμάτια, τιμοκαταλόγους και πλάνα όπως στο πρώτο.</li>
-                  </ol>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Μεταφέρω κρατήσεις μεταξύ ξενοδοχείων (multi-property)</h3>
-                  <ol class="steps">
-                    <li>Ενεργοποιήστε τη ρύθμιση <span class="ui">multi-property</span> στα ξενοδοχεία.</li>
-                    <li>Κάντε <span class="ui">αντιστοιχίσεις</span> τύπων δωματίων και πλάνων διατροφής από το ένα ξενοδοχείο στο άλλο (και αντίστροφα).</li>
-                    <li>Ανοίξτε την κράτηση <span class="arrow" aria-hidden="true">›</span> <span class="ui">Ενέργειες <span class="arrow" aria-hidden="true">›</span> Μεταφορά σε άλλο ξενοδοχείο</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Αν δεν υπάρχει αντιστοίχιση, ανοίγει οδηγός και διαλέγετε εσείς τιμοκατάλογο, τύπο δωματίου και πλάνο.</p>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="hot-cm" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Σύνδεση με channel manager</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ τη σύνδεση και την αποστολή διαθεσιμότητας</h3>
-                  <ol class="steps">
-                    <li>Στις ρυθμίσεις διασύνδεσης του ξενοδοχείου ορίστε τον channel manager και τα στοιχεία σύνδεσης.</li>
-                    <li>Ορίστε αν θα <span class="ui">κατεβαίνουν μόνο κρατήσεις</span> ή θα <span class="ui">στέλνεται και διαθεσιμότητα</span>. Για διαθεσιμότητα τσεκάρετε <span class="ui">Ενεργό</span>.</li>
-                    <li>Ορίστε <span class="ui">για πόσο διάστημα</span> στέλνεται διαθεσιμότητα (π.χ. από σήμερα έως 31/12).</li>
-                    <li>Ορίστε <span class="ui">κάθε πόσα λεπτά</span> γίνεται η ενημέρωση (π.χ. 5).</li>
-                    <li>Ενεργοποιήστε το <span class="ui">service</span> στον server και ελέγξτε ότι είναι σε λειτουργία. Αυτό γίνεται αφού ολοκληρωθούν οι αντιστοιχίσεις.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Η εφαρμογή στέλνει κάθε φορά μόνο όσα άλλαξαν από την προηγούμενη αποστολή.</p>
-                  <p class="mt-2.5 text-sm text-muted">Αν ο πελάτης θέλει να δείχνει στα κανάλια σταθερή διαθεσιμότητα (π.χ. 10 δωμάτια αντί για τα πραγματικά), τη διαχειρίζεται ο ίδιος μέσα από τον channel manager.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Κάνω αντιστοιχίσεις τύπων δωματίων και καναλιών</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Ξενοδοχείο <span class="arrow" aria-hidden="true">›</span> Αντιστοιχίσεις</span>.</li>
-                    <li>Αντιστοιχίστε κάθε <span class="ui">τύπο δωματίου</span> (π.χ. δίκλινο, τρίκλινο) με τον αντίστοιχο του channel manager.</li>
-                    <li>Αντιστοιχίστε κάθε <span class="ui">κανάλι</span> (π.χ. Booking.com) με έναν <span class="ui">πράκτορα</span>. Αν δεν υπάρχει, φτιάξτε τον με <span class="ui">κωδικό και όνομα με copy–paste</span>, ακριβώς όπως τα δίνει ο channel manager.</li>
-                    <li>Αν θέλετε το κανάλι να μπαίνει στην κράτηση ως <span class="ui">χρεώστης</span> και όχι μόνο ως <span class="ui">πηγή</span>, ρυθμίστε το εδώ.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Κάντε τις αντιστοιχίσεις πριν ενεργοποιήσετε το service. Κράτηση από κανάλι χωρίς αντιστοίχιση μπαίνει στον γενικό πράκτορα.</p>
-                </article>
                 <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
                   <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Μεταφέρω κράτηση σε άλλο ξενοδοχείο</h3>
                   <p class="mb-2 text-sm text-muted italic">Όταν η εταιρία έχει περισσότερα από ένα ξενοδοχεία και η κράτηση ήρθε στο λάθος.</p>
@@ -2059,7 +1552,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-contracts" data-cat>
+          <div class="acc" id="hot-contracts" data-cat data-biz="hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Συμβόλαια και εγγυήσεις</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -2091,7 +1584,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-prices" data-cat>
+          <div class="acc" id="hot-prices" data-cat data-biz="hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Τιμοκατάλογοι και προσφορές</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -2141,7 +1634,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-pricing" data-cat>
+          <div class="acc" id="hot-pricing" data-cat data-biz="hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Τιμές ανά άτομο, παιδιά και διατροφή</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -2187,7 +1680,7 @@
             </div></div></div>
           </div>
 
-          <div class="acc" id="hot-res" data-cat>
+          <div class="acc" id="hot-res" data-cat data-biz="hotel">
             <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">Κρατήσεις, πλάνο και πληρωμές</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
             <div class="acc-panel" role="region" inert><div><div class="acc-body">
               <div class="grid gap-3">
@@ -2250,376 +1743,7 @@
         </div>
       </section>
 
-      <section class="mb-9" id="provider" data-manual>
-        <div class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-2.5">
-          <h2 class="m-0 w-full font-display text-[22px] leading-tight font-extrabold text-balance">Πάροχος Epsilon Digital</h2>
-          <label class="sec-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" autocomplete="off" data-sec-q aria-label="Αναζήτηση σε: Πάροχος Epsilon Digital"></label>
-          <button type="button" class="pill-btn rounded-lg" data-toggle-all>Άνοιγμα όλων</button>
-        </div>
-        <p class="sec-empty" data-sec-empty hidden>Δεν βρέθηκε τίποτα σε αυτή την ενότητα.</p>
-        <div class="overflow-hidden rounded-card border border-line">
-
-          <div class="acc" id="pr-vatdates" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">1. Ημερομηνίες ΦΠΑ</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω κωδικό UBL στις ημερομηνίες ΦΠΑ</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Φ.Π.Α. <span class="arrow" aria-hidden="true">›</span> Ημερομηνίες Φ.Π.Α.</span></li>
-                    <li>Επιλέξτε την <span class="ui">τελευταία ημερομηνία</span>.</li>
-                    <li>Σε κάθε κατηγορία βάλτε:
-                      <ul>
-                        <li>κωδικός <span class="ui">1 έως 6</span> = <span class="ui">S</span> (Standard rate)</li>
-                        <li>κωδικός <span class="ui">7</span> = <span class="ui">E</span> (Exempt from tax)</li>
-                        <li>κωδικός <span class="ui">8</span> = <span class="ui">Z</span> (Zero rated goods)</li>
-                      </ul>
-                    </li>
-                  </ol>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-vatex" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">2. Απαλλαγές ΦΠΑ</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω κωδικό UBL στις απαλλαγές ΦΠΑ</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Φ.Π.Α. <span class="arrow" aria-hidden="true">›</span> Απαλλαγές Φ.Π.Α.</span></li>
-                    <li>Σε κάθε απαλλαγή βάλτε τον κωδικό UBL:</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Απαλλαγή</th><th>Κωδικός UBL</th></tr></thead>
-                      <tbody>
-                        <tr><td>1 - Χωρίς ΦΠΑ - άρθρο 2 και 3 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-132-1F</b><span class="text-muted"> - Exempt based on article 132, section 1 (f) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>2 - Χωρίς ΦΠΑ - άρθρο 5 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-79-C</b><span class="text-muted"> - Exempt based on article 79, point c of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>3 - Χωρίς ΦΠΑ - άρθρο 13 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>4 - Χωρίς ΦΠΑ - άρθρο 14 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>5 - Χωρίς ΦΠΑ - άρθρο 16 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>6 - Χωρίς ΦΠΑ - άρθρο 19 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>7 - Χωρίς ΦΠΑ - άρθρο 22 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-132</b><span class="text-muted"> - Exempt based on article 132 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>8 - Χωρίς ΦΠΑ - άρθρο 24 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1B</b><span class="text-muted"> - Exempt based on article 143, section 1 (b) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>9 - Χωρίς ΦΠΑ - άρθρο 25 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1C</b><span class="text-muted"> - Exempt based on article 143, section 1 (c) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>10 - Χωρίς ΦΠΑ - άρθρο 26 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-148</b><span class="text-muted"> - Exempt based on article 148 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>11 - Χωρίς ΦΠΑ - άρθρο 27 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-148</b><span class="text-muted"> - Exempt based on article 148 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>12 - Χωρίς ΦΠΑ - άρθρο 27 - Πλοία Ανοικτής Θαλάσσης του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-148-A</b><span class="text-muted"> - Exempt based on article 148, section (a) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>13 - Χωρίς ΦΠΑ - άρθρο 27.1.γ - Πλοία Ανοικτής Θαλάσσης του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-148-A</b><span class="text-muted"> - Exempt based on article 148, section (a) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>14 - Χωρίς ΦΠΑ - άρθρο 28 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-132</b><span class="text-muted"> - Exempt based on article 132 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>15 - Χωρίς ΦΠΑ - άρθρο 39 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>16 - Χωρίς ΦΠΑ - άρθρο 39α του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>17 - Χωρίς ΦΠΑ - άρθρο 40 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-148</b><span class="text-muted"> - Exempt based on article 148 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>18 - Χωρίς ΦΠΑ - άρθρο 41 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>19 - Χωρίς ΦΠΑ - άρθρο 47 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1K</b><span class="text-muted"> - Exempt based on article 143, section 1 (k) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>20 - ΦΠΑ εμπεριεχόμενος - άρθρο 43 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-D</b><span class="text-muted"> - Travel agents VAT scheme.</span></td></tr>
-                        <tr><td>21 - ΦΠΑ εμπεριεχόμενος - άρθρο 44 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>22 - ΦΠΑ εμπεριεχόμενος - άρθρο 45 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-F</b><span class="text-muted"> - Second hand goods VAT scheme.</span></td></tr>
-                        <tr><td>23 - ΦΠΑ εμπεριεχόμενος - άρθρο 46 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-J</b><span class="text-muted"> - Collectors items and antiques VAT scheme.</span></td></tr>
-                        <tr><td>24 - Χωρίς ΦΠΑ - άρθρο 6 του Κώδικα ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>25 - Χωρίς ΦΠΑ - ΠΟΛ.1029/1995</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1B</b><span class="text-muted"> - Exempt based on article 143, section 1 (b) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>26 - Χωρίς ΦΠΑ - ΠΟΛ.1167/2015</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>27 - Λοιπές Εξαιρέσεις ΦΠΑ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>28 - Χωρίς ΦΠΑ – άρθρο 24 περ. β' παρ.1 του Κώδικα ΦΠΑ, (Tax Free)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1B</b><span class="text-muted"> - Exempt based on article 143, section 1 (b) of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>29 - Χωρίς ΦΠΑ – άρθρο 47β, του Κώδικα ΦΠΑ (OSS μη ενωσιακό καθεστώς)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143</b><span class="text-muted"> - Exempt based on article 143 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>30 - Χωρίς ΦΠΑ – άρθρο 47γ, του Κώδικα ΦΠΑ (OSS ενωσιακό καθεστώς)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-132</b><span class="text-muted"> - Exempt based on article 132 of Council Directive 2006/112/EC</span></td></tr>
-                        <tr><td>31 - Χωρίς ΦΠΑ – άρθρο 47δ του Κώδικα ΦΠΑ (IOSS)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">VATEX-EU-143-1C</b><span class="text-muted"> - Exempt based on article 143, section 1 (c) of Council Directive 2006/112/EC</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-charges" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">3. Επιβαρύνσεις/φόροι/κρατήσεις</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω κωδικό UBL στις επιβαρύνσεις, φόρους και κρατήσεις</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Πρόσθετες χρεώσεις Παραστατικών <span class="arrow" aria-hidden="true">›</span> Επιβαρύνσεις/φόροι/κρατήσεις</span>.</li>
-                    <li>Αν μια χρέωση έχει <span class="ui">Τύπο</span>, βάλτε τον αντίστοιχο κωδικό UBL:</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Χρέωση</th><th>Κωδικός UBL</th></tr></thead>
-                      <tbody>
-                        <tr><td>Περιπτ. β’- Τόκοι - 15%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Περιπτ. γ’ - Δικαιώματα - 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Περιπτ. δ’ - Αμοιβές Συμβουλών Διοίκησης - 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Περιπτ. δ’ - Τεχνικά Έργα - 3%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Υγρά καύσιμα και προϊόντα καπνοβιομηχανίας 1%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Λοιπά Αγαθά 4%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παροχή Υπηρεσιών 8%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Προκ/τέος Φόρος Αρχ/νων &amp; Μηχ/κών &amp; Συμβατικών Αμοιβών, για Εκπόνηση Μελετών &amp; Σχεδίων 4%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Προκ/τέος Φόρος Αρχιτ/νων &amp; Μηχ/κών &amp; Συμβατικών Αμοιβών, αφορούν άλλης φύσης έργα 10%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Προκ/τέος Φόρος στις Αμοιβές Δικηγόρων 15%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Φ.Μ.Υ. παρ. 1 αρ. 15 ν. 4172/2013</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Φ.Μ.Υ. παρ. 2 αρ. 15 ν. 4172/2013 - Αξιωματικών Εμπορικού Ναυτικού</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Φ.Μ.Υ. παρ. 2 αρ. 15 ν. 4172/2013 -Κατώτερο Πλήρωμα Εμπορικού Ναυτικού</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Ειδικής Εισφοράς Αλληλεγγύης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Φόρου Αποζημίωσης λόγω Διακοπής Σχέσης Εργασίας παρ. 3 αρ. 15 ν. 4172/2013</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακρατήσεις συναλλαγών αλλοδαπής βάσει συμβάσεων αποφυγής διπλής φορολογίας (Σ.Α.Δ.Φ.)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Λοιπές Παρακρατήσεις Φόρου</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Παρακράτηση Φόρου Μερίσματα περ.α παρ. 1 αρ. 64 ν. 4172/2013</td><td><b class="font-bold whitespace-nowrap text-accent-ink">104</b><span class="text-muted"> - Standard</span></td></tr>
-                        <tr><td>Συντελεστής 1,2 %</td><td><b class="font-bold whitespace-nowrap text-accent-ink">SAE</b><span class="text-muted"> - Stamping</span></td></tr>
-                        <tr><td>Συντελεστής 2,4 %</td><td><b class="font-bold whitespace-nowrap text-accent-ink">SAE</b><span class="text-muted"> - Stamping</span></td></tr>
-                        <tr><td>Συντελεστής 3,6 %</td><td><b class="font-bold whitespace-nowrap text-accent-ink">SAE</b><span class="text-muted"> - Stamping</span></td></tr>
-                        <tr><td>Λοιπές περιπτώσεις Χαρτοσήμου</td><td><b class="font-bold whitespace-nowrap text-accent-ink">SAE</b><span class="text-muted"> - Stamping</span></td></tr>
-                        <tr><td>Για μηνιαίο λογαριασμό μέχρι και 50 ευρώ 12%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Για μηνιαίο λογαριασμό από 50,01 μέχρι και 100 ευρώ 15%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Για μηνιαίο λογαριασμό από 100,01 μέχρι και 150 ευρώ 18%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Για μηνιαίο λογαριασμό από 150,01 ευρώ και άνω 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Τέλος καρτοκινητής επί της αξίας του χρόνου ομιλίας (12%)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Τέλος στη συνδρομητική τηλεόραση 10%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Τέλος συνδρομητών σταθερής τηλεφωνίας 5%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Περιβαλλοντικό Τέλος &amp; πλαστικής σακούλας ν. 2339/2001 αρ. 6α 0,07 ευρώ ανά τεμάχιο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEV</b><span class="text-muted"> - Environmental protection service</span></td></tr>
-                        <tr><td>Εισφορά δακοκτονίας 2%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ACF</b><span class="text-muted"> - Miscellaneous treatment</span></td></tr>
-                        <tr><td>Λοιπά τέλη</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Τέλη Λοιπών Φόρων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Εισφορά δακοκτονίας</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ACF</b><span class="text-muted"> - Miscellaneous treatment</span></td></tr>
-                        <tr><td>Για μηνιαίο λογαριασμό κάθε σύνδεσης (10%)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Τέλος καρτοκινητής επί της αξίας του χρόνου ομιλίας (10%)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Τέλος κινητής και καρτοκινητής για φυσικά πρόσωπα ηλικίας 15 έως και 29 ετών (0%)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AAA</b><span class="text-muted"> - Telecommunication</span></td></tr>
-                        <tr><td>Εισφορά προστασίας περιβάλλοντος πλαστικών προϊόντων 0,04 λεπτά ανά τεμάχιο [άρθρο 4 ν. 4736/2020]</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEV</b><span class="text-muted"> - Environmental protection service</span></td></tr>
-                        <tr><td>Τέλος ανακύκλωσης 0,08 λεπτά ανά τεμάχιο [άρθρο 80 ν. 4819/2021]</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEV</b><span class="text-muted"> - Environmental protection service</span></td></tr>
-                        <tr><td>Τέλος διαμονής παρεπιδημούντων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Tέλος επί των ακαθάριστων εσόδων των εστιατορίων και συναφών καταστημάτων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Τέλος επί των ακαθάριστων εσόδων των κέντρων διασκέδασης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Τέλος επί των ακαθάριστων εσόδων των καζίνο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Λοιπά τέλη επί των ακαθάριστων εσόδων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>α1) ασφάλιστρα κλάδου πυρός 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>α2) ασφάλιστρα κλάδου πυρός 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>β) ασφάλιστρα κλάδου ζωής 4%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>γ) ασφάλιστρα λοιπών κλάδων 15%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>δ) απαλλασσόμενα φόρου ασφαλίστρων 0%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>Ξενοδοχεία 1-2 αστέρων 0,50 €</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEF</b><span class="text-muted"> - Rents and leases</span></td></tr>
-                        <tr><td>Ξενοδοχεία 3 αστέρων 1,50 €</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEF</b><span class="text-muted"> - Rents and leases</span></td></tr>
-                        <tr><td>Ξενοδοχεία 4 αστέρων 3,00 €</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEF</b><span class="text-muted"> - Rents and leases</span></td></tr>
-                        <tr><td>Ξενοδοχεία 5 αστέρων 4,00 €</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEF</b><span class="text-muted"> - Rents and leases</span></td></tr>
-                        <tr><td>Ενοικιαζόμενα -επιπλωμένα δωμάτια -διαμερίσματα 0,50 €</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AEF</b><span class="text-muted"> - Rents and leases</span></td></tr>
-                        <tr><td>2.Ειδικός Φόρος στις διαφημίσεις που προβάλλονται από την τηλεόραση (ΕΦΤΔ) 5%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">AA</b><span class="text-muted"> - Advertising</span></td></tr>
-                        <tr><td>3.1 Φόρος πολυτελείας επί της φορολ. αξίας για ενδοκ/κώς αποκτούμενα &amp; εισαγόμενα από τρίτες χώρες</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>3.2 Φόρος πολυτελείας 10% επί της τιμής πώλησης προ Φ.Π.Α. για τα εγχωρίως παραγόμενα είδη 10%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Δικαίωμα του Δημοσίου στα εισητήρια των καζίνο (80% επί του εισητηρίου)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>ασφάλιστρα κλάδου πυρός 20%</td><td><b class="font-bold whitespace-nowrap text-accent-ink">CAP</b><span class="text-muted"> - Insurance brokerage service</span></td></tr>
-                        <tr><td>Λοιποί Τελωνειακοί Δασμοί-Φόροι</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Λοιποί Φόροι</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>Επιβαρύνσεις Λοιπών Φόρων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                        <tr><td>ΕΦΚ</td><td><b class="font-bold whitespace-nowrap text-accent-ink">ABK</b><span class="text-muted"> - Miscellaneous</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/pr-6.png" aria-label="Μεγέθυνση εικόνας"><img src="img/pr-6.png" alt="Βάζω κωδικό UBL στις επιβαρύνσεις, φόρους και κρατήσεις" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-units" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">4. Μονάδες μέτρησης</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω κωδικό UBL στις μονάδες μέτρησης</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Εμπορικό <span class="arrow" aria-hidden="true">›</span> Αποθήκη <span class="arrow" aria-hidden="true">›</span> Πίνακες προδιαγραφών <span class="arrow" aria-hidden="true">›</span> Μονάδες μέτρησης</span>.</li>
-                    <li>Σε κάθε μονάδα βάλτε:</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Μονάδα μέτρησης</th><th>Κωδικός UBL</th></tr></thead>
-                      <tbody>
-                        <tr><td>1 - Τεμάχια</td><td><b class="font-bold whitespace-nowrap text-accent-ink">H87</b><span class="text-muted"> - piece</span></td></tr>
-                        <tr><td>2 - Κιλά</td><td><b class="font-bold whitespace-nowrap text-accent-ink">KGM</b><span class="text-muted"> - kilogram</span></td></tr>
-                        <tr><td>3 - Λίτρα</td><td><b class="font-bold whitespace-nowrap text-accent-ink">LTR</b><span class="text-muted"> - litre</span></td></tr>
-                        <tr><td>4 - Τετραγωνικα μετρα</td><td><b class="font-bold whitespace-nowrap text-accent-ink">MTK</b><span class="text-muted"> - square metre</span></td></tr>
-                        <tr><td>5 - Κυβικα Μετρα</td><td><b class="font-bold whitespace-nowrap text-accent-ink">MTQ</b><span class="text-muted"> - cubic metre</span></td></tr>
-                        <tr><td>6 - Μετρα</td><td><b class="font-bold whitespace-nowrap text-accent-ink">MTR</b><span class="text-muted"> - metre</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-types" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">5. Τύποι παραστατικών</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ρυθμίζω τους τύπους παραστατικών για πάροχο</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Κινήσεις <span class="arrow" aria-hidden="true">›</span> Τύποι Παραστατικών <span class="arrow" aria-hidden="true">›</span> Πωλήσεις</span>.</li>
-                    <li>Σε κάθε τύπο που θα περάσει από τον πάροχο ανοίξτε <span class="ui">Παράμετροι MyData</span>.</li>
-                    <li>Στο <span class="ui">Τρόπος Ενημέρωσης</span> βάλτε <span class="ui">Κανένας</span>.</li>
-                    <li>Στο <span class="ui">Κωδικός UBL</span> βάλτε:</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Τύπος παραστατικού</th><th>Κωδικός UBL</th></tr></thead>
-                      <tbody>
-                        <tr><td>1.1 - Τιμολόγιο Πώλησης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>1.2 - Τιμολόγιο Πώλησης / Ενδοκοινοτικές Παραδόσεις</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>1.3 - Τιμολόγιο Πώλησης / Παραδόσεις Τρίτων Χωρών</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>1.4 - Τιμολόγιο Πώλησης / Πώληση για Λογαριασμό Τρίτων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>1.5 - Τιμολόγιο Πώλησης / Εκκαθάριση Πωλήσεων Τρίτων - Αμοιβή από Πωλήσεις Τρίτων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>1.6 - Τιμολόγιο Πώλησης / Συμπληρωματικό Παραστατικό</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>2.1 - Τιμολόγιο Παροχής</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>2.2 - Τιμολόγιο Παροχής / Ενδοκοινοτική Παροχή Υπηρεσιών</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>2.3 - Τιμολόγιο Παροχής / Παροχή Υπηρεσιών Τρίτων Χωρών</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>2.4 - Τιμολόγιο Παροχής / Συμπληρωματικό Παραστατικό</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>3.1 - Τίτλος Κτήσης (μη υπόχρεος Εκδότης)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>3.2 - Τίτλος Κτήσης (άρνηση έκδοσης από υπόχρεο Εκδότη)</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>5.1 - Πιστωτικό Τιμολόγιο / Συσχετιζόμενο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">381</b><span class="text-muted"> - Credit note</span></td></tr>
-                        <tr><td>5.2 - Πιστωτικό Τιμολόγιο / Μη Συσχετιζόμενο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">381</b><span class="text-muted"> - Credit note</span></td></tr>
-                        <tr><td>6.1 - Στοιχείο Αυτοπαράδοσης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">389</b><span class="text-muted"> - Self-billed invoice</span></td></tr>
-                        <tr><td>6.2 - Στοιχείο Ιδιοχρησιμοποίησης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">389</b><span class="text-muted"> - Self-billed invoice</span></td></tr>
-                        <tr><td>7.1 - Συμβόλαιο - Έσοδο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>8.1 - Ενοίκια - Έσοδο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">394</b><span class="text-muted"> - Lease invoice</span></td></tr>
-                        <tr><td>8.2 - Ειδικό Στοιχείο – Απόδειξης Είσπραξης Φόρου Διαμονής</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>11.1 - Απόδειξη Λιανικής Πώλησης</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>11.2 - Απόδειξη Παροχής Υπηρεσιών</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>11.3 - Απλοποιημένο Τιμολόγιο</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                        <tr><td>11.4 - Πιστωτικό Στοιχ. Λιανικής</td><td><b class="font-bold whitespace-nowrap text-accent-ink">381</b><span class="text-muted"> - Credit note</span></td></tr>
-                        <tr><td>11.5 - Απόδειξη Λιανικής Πώλησης για Λογ/σμό Τρίτων</td><td><b class="font-bold whitespace-nowrap text-accent-ink">380</b><span class="text-muted"> - Commercial invoice</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/pr-1.png" aria-label="Μεγέθυνση εικόνας"><img src="img/pr-1.png" alt="Ρυθμίζω τους τύπους παραστατικών για πάροχο" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-activate" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">6. Ενεργοποίηση παρόχου</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Παίρνω κλειδί και χρήστη API από το Epsilon Digital</h3>
-                  <p class="mb-2 text-sm text-muted italic">Ο Χρήστης API δεν λήγει, όπως λήγει ο κωδικός ενός κανονικού χρήστη.</p>
-                  <ol class="steps">
-                    <li>Στο Epsilon Digital ανοίξτε τη <span class="ui">Συνδρομή</span> και κάντε copy το κλειδί.</li>
-                    <li>Στα <span class="ui">Στοιχεία Συνδρομής</span> πατήστε <span class="ui">Ενέργειες <span class="arrow" aria-hidden="true">›</span> Δημιουργία Χρήστη API</span>.</li>
-                    <li>Κάντε copy το <span class="ui">Αναγνωριστικό Χρήστη</span> και τον <span class="ui">Κωδικό εισόδου</span> <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Κρατήστε τα στοιχεία σε ασφαλές σημείο. Δεν ανακτώνται αργότερα.</p>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Στη διαχείριση χρηστών εμφανίζεται ο χρήστης με ρόλο API και κατάσταση Ενεργή.</p>
-                </article>
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Ενεργοποιώ τον πάροχο στο Pylon</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Εταιρίες</span> <span class="arrow" aria-hidden="true">›</span> επιλέξτε την εταιρία <span class="arrow" aria-hidden="true">›</span> <span class="ui">Παράμετροι myData / Παρόχου <span class="arrow" aria-hidden="true">›</span> Πάροχος Ηλεκτρονικής Έκδοσης</span>.</li>
-                    <li><span class="ui">Συνδεδεμένο Με</span>: Πραγματικό.</li>
-                    <li>Ημ/νία ανοίγματος και Ημ/νία αποκλειστικής χρήσης: η σημερινή.</li>
-                    <li>Τύποι παραστατικών παρόχου: μόνο χονδρική, μόνο λιανική ή και τα δύο, ανάλογα με τον πελάτη.</li>
-                    <li>Βάλτε τα στοιχεία του Χρήστη API όπως στον πίνακα.</li>
-                    <li>Πατήστε <span class="ui">Έλεγχος Σύνδεσης</span>. Πρέπει να βγάλει ότι τα στοιχεία είναι σωστά.</li>
-                    <li>Πατήστε <span class="ui">Ενεργοποίηση EIP</span>.</li>
-                  </ol>
-                  <div class="mt-3 mb-1 max-h-[520px] overflow-auto rounded-card border border-line">
-                    <table class="codes w-full border-collapse text-[.9rem] max-sm:text-[.82rem]">
-                      <thead><tr><th>Epsilon Digital</th><th>Pylon</th></tr></thead>
-                      <tbody>
-                        <tr><td><b class="font-bold text-accent-ink">Αναγνωριστικό Χρήστη</b></td><td>Όνομα Χρήστη</td></tr>
-                        <tr><td><b class="font-bold text-accent-ink">Κωδικός Εισόδου</b></td><td>Κωδικός</td></tr>
-                        <tr><td><b class="font-bold text-accent-ink">Κλειδί</b></td><td>Κλειδί</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-ok bg-ok-bg px-3 py-2 text-sm"><b class="font-display text-ok">Αποτέλεσμα:</b> Δεξιά γράφει «Ο Πάροχος έχει ενεργοποιηθεί».</p>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-forms" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">7. Φόρμες εκτύπωσης</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω τη φόρμα εκτύπωσης του παρόχου</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Κινήσεις <span class="arrow" aria-hidden="true">›</span> Φόρμες εκτύπωσης <span class="arrow" aria-hidden="true">›</span> Πωλήσεις</span>.</li>
-                    <li>Αντικαταστήστε τα πεδία του <span class="ui">MyData</span> με τα πεδία του <span class="ui">παρόχου</span> (δείτε το αρχείο φόρμας παρόχου).</li>
-                  </ol>
-                  <div class="mt-3 flex flex-wrap gap-2">
-                    <button type="button" class="dl-btn" data-dl="files/Forma_Parochou.xml" data-name="Forma_EIP_NEW.exp">
-                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
-                      <span>Φόρμα εκτύπωσης παρόχου (.exp σε .zip)</span>
-                    </button>
-                    <span class="self-center text-[.85rem] text-muted" data-dl-msg role="status"></span>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-series" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">8. Σειρές παραστατικών</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Βάζω τις σειρές παραστατικών στον πάροχο</h3>
-                  <ol class="steps">
-                    <li>Ανοίξτε <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Κινήσεις <span class="arrow" aria-hidden="true">›</span> Σειρές Παραστατικών <span class="arrow" aria-hidden="true">›</span> Πωλήσεις</span>.</li>
-                    <li>Σε κάθε σειρά που θα περάσει από τον πάροχο <span class="arrow" aria-hidden="true">›</span> <span class="ui">Φόρμες Εκτύπωσης</span>.</li>
-                    <li>Στο <span class="ui">Αυθεντικοποίηση</span> βάλτε <span class="ui">Πάροχος Ηλεκτρονικής Έκδοσης</span>.</li>
-                    <li>Βγάλτε τη <span class="ui">σειρά ακύρωσης</span> όπου χρειάζεται.</li>
-                    <li>Στο <span class="ui">Φόρμα Εκτύπωσης</span> διαλέξτε τη φόρμα με τα πεδία παρόχου <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <div class="shots">
-                    <figure class="m-0 min-w-0">
-                      <button type="button" class="shot-btn" data-shot="img/pr-4.png" aria-label="Μεγέθυνση εικόνας"><img src="img/pr-4.png" alt="Βάζω τις σειρές παραστατικών στον πάροχο" loading="lazy" decoding="async"></button>
-                    </figure>
-                  </div>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-
-          <div class="acc" id="pr-backup" data-cat>
-            <h3 class="m-0"><button type="button" class="acc-btn" aria-expanded="false"><span class="min-w-0 flex-1">9. Φάκελος backup</span><span class="count" data-count></span><span class="acc-chev" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" role="region" inert><div><div class="acc-body">
-              <div class="grid gap-3">
-                <article class="min-w-0 rounded-card border border-line bg-bg px-4 pt-3.5 pb-3 max-sm:px-[13px]" data-task>
-                  <h3 class="mb-1 font-display text-base leading-[1.35] font-bold text-balance text-accent-ink">Φτιάχνω φάκελο backup για τα παραστατικά παρόχου</h3>
-                  <ol class="steps">
-                    <li>Στον φάκελο <span class="ui">Epsilon Net</span> φτιάξτε νέο φάκελο για τα παραστατικά παρόχου.</li>
-                    <li>Στο Pylon: <span class="ui">Οργάνωση <span class="arrow" aria-hidden="true">›</span> Υποδομή <span class="arrow" aria-hidden="true">›</span> Πάροχος</span> <span class="arrow" aria-hidden="true">›</span> διαλέξτε αυτόν τον φάκελο <span class="arrow" aria-hidden="true">›</span> <span class="ui">Αποθήκευση</span>.</li>
-                  </ol>
-                  <p class="mt-2.5 rounded-lg border-l-[3px] border-accent bg-note px-3 py-2 text-sm"><b class="font-display">Προσοχή:</b> Γίνεται ξεχωριστά σε κάθε υπολογιστή.</p>
-                </article>
-              </div>
-            </div></div></div>
-          </div>
-        </div>
-      </section>
-
-      </div>
-    </main>
-
-    <dialog id="shot-modal" aria-label="Εικόνα" class="m-auto w-[min(1140px,calc(100vw-32px))] max-w-none rounded-card border border-line bg-bg p-0 text-ink backdrop:bg-black/60">
-      <div class="p-2"><img id="shot-img" class="block h-auto w-full rounded-md" src="" alt=""></div>
-      <div class="flex items-center gap-3 border-t border-line px-3 py-2.5 text-sm text-muted">
-        <span id="shot-cap"></span>
-        <form method="dialog" class="ml-auto"><button class="pill-btn px-3.5 py-1">Κλείσιμο</button></form>
-      </div>
-    </dialog>
+    </div>
 
     <script src="js/app.js"></script>
   </body>
