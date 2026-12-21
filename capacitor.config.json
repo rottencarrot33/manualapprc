@@ -1,5 +1,10 @@
 {
   "appId": "gr.pylonodigos.app",
-  "appName": "Οδηγός Pylon",
-  "webDir": "www"
+  "appName": "ManualAppRC",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
 }

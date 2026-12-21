@@ -138,7 +138,7 @@
   function applyTheme() {
     document.documentElement.classList.toggle("dark", theme === "dark");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#171717" : "#ffffff";
+    if (meta) meta.content = theme === "dark" ? "#0a0c09" : "#ffffff";
   }
 
   const allowed = (cat) => !!biz && cat.biz.some((b) => biz.includes(b));
