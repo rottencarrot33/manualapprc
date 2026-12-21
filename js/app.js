@@ -194,6 +194,7 @@
     frame("Manual", { tab: "home" });
     const secs = visibleSections();
     view.innerHTML = `
+      <h1 class="big">Manual</h1>
       ${secs.map((s) => `
         <h2 class="sec-h">${esc(s.title)}</h2>
         <div class="list">
@@ -209,6 +210,7 @@
   function renderCategory(cat) {
     frame(cat.title, { back: true, tab: "home" });
     view.innerHTML = `
+      <h1 class="big">${esc(cat.title)}</h1>
       ${cat.intro ? `<p class="intro">${cat.intro}</p>` : ""}
       <div class="list">
         ${cat.tasks.map((t) => `
@@ -237,6 +239,7 @@
   function renderSearch() {
     frame("Αναζήτηση", { tab: "search" });
     view.innerHTML = `
+      <h1 class="big">Αναζήτηση</h1>
       <div class="search-field">${SEARCH}<input id="sq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Αναζήτηση"></div>
       <div id="results"></div>`;
     const input = view.querySelector("#sq");
@@ -282,6 +285,7 @@
   function renderSettings() {
     frame("Ρυθμίσεις", { tab: "settings" });
     view.innerHTML = `
+      <h1 class="big">Ρυθμίσεις</h1>
       <h2 class="sec-h">Η επιχείρησή μου</h2>
       <div class="list">
         ${BIZ.map((b) => `
@@ -316,6 +320,34 @@
   }
 
   let current = "";
+  let lastDepth = -1;
+  let skipAnim = false;
+  let titleObserver = null;
+  const depthOf = (h) => (h.startsWith("t-") ? 2 : h.startsWith("c-") ? 1 : 0);
+
+  function afterRender(hash) {
+    const depth = depthOf(hash);
+    view.classList.remove("a-fwd", "a-back", "a-fade");
+    if (!skipAnim && lastDepth >= 0) {
+      void view.offsetWidth;
+      view.classList.add(depth > lastDepth ? "a-fwd" : depth < lastDepth ? "a-back" : "a-fade");
+    }
+    skipAnim = false;
+    lastDepth = depth;
+    view.style.transform = "";
+    view.style.opacity = "";
+
+    if (titleObserver) titleObserver.disconnect();
+    const big = view.querySelector(".big");
+    titleEl.classList.toggle("show", !big);
+    if (big && "IntersectionObserver" in window) {
+      titleObserver = new IntersectionObserver(([entry]) => {
+        titleEl.classList.toggle("show", !entry.isIntersecting);
+      }, { rootMargin: "-58px 0px 0px 0px" });
+      titleObserver.observe(big);
+    }
+  }
+
   function route() {
     if (current) scrollPos.set(current, window.scrollY);
     const hash = decodeURIComponent(location.hash.slice(1));
@@ -340,6 +372,7 @@
       renderHome();
     }
     window.scrollTo(0, restore);
+    afterRender(hash || "home");
   }
 
   document.addEventListener("click", (e) => {
@@ -383,6 +416,66 @@
   });
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
+  });
+
+  const haptics = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+  const TAPPABLE = ".row, .tab, .biz, .primary, .pager a, .seg button, .icon-btn, .set-row, .chip-edit";
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest(TAPPABLE);
+    if (!el || el.disabled) return;
+    const r = el.getBoundingClientRect();
+    const size = Math.max(r.width, r.height) * 2;
+    const dot = document.createElement("span");
+    dot.className = "rp";
+    dot.style.width = dot.style.height = `${size}px`;
+    dot.style.left = `${e.clientX - r.left - size / 2}px`;
+    dot.style.top = `${e.clientY - r.top - size / 2}px`;
+    el.append(dot);
+    setTimeout(() => dot.remove(), 520);
+  });
+  document.addEventListener("click", (e) => {
+    if (haptics && e.target.closest(TAPPABLE + ", .switch input")) haptics.impact({ style: "LIGHT" }).catch(() => {});
+  });
+
+  let swipe = null;
+  view.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    if (e.touches.length !== 1 || t.clientX > 28 || depthOf(location.hash.slice(1)) === 0) return;
+    swipe = { x: t.clientX, y: t.clientY, dx: 0, on: false };
+  }, { passive: true });
+  view.addEventListener("touchmove", (e) => {
+    if (!swipe) return;
+    const t = e.touches[0];
+    const dx = t.clientX - swipe.x;
+    const dy = t.clientY - swipe.y;
+    if (!swipe.on) {
+      if (Math.abs(dy) > Math.abs(dx)) {
+        swipe = null;
+        return;
+      }
+      if (dx > 8) swipe.on = true;
+    }
+    if (swipe.on) {
+      swipe.dx = Math.max(0, dx);
+      view.classList.add("dragging");
+      view.style.transform = `translateX(${swipe.dx}px)`;
+      view.style.opacity = String(1 - Math.min(swipe.dx / window.innerWidth, 0.6));
+    }
+  }, { passive: true });
+  view.addEventListener("touchend", () => {
+    if (!swipe) return;
+    const done = swipe.on && swipe.dx > Math.min(110, window.innerWidth * 0.3);
+    view.classList.remove("dragging");
+    swipe = null;
+    if (done) {
+      skipAnim = false;
+      goBack();
+    } else {
+      view.classList.add("settle");
+      view.style.transform = "";
+      view.style.opacity = "";
+      setTimeout(() => view.classList.remove("settle"), 220);
+    }
   });
 
   const nativeApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
