@@ -24,8 +24,8 @@ writeFileSync(
 execFileSync(join(root, "node_modules/.bin/tailwindcss"), ["-i", join(tmp, "input.css"), "-o", join(www, "css/app.css"), "--minify"], { stdio: "inherit" });
 
 const fonts = [
-  ["commissioner", ["600", "700", "800"]],
-  ["noto-sans", ["400", "500", "600", "400-italic"]]
+  ["poppins", ["400", "500", "600", "700", "800", "400-italic"]],
+  ["manrope", ["400", "500", "600", "700", "800"]]
 ];
 const keep = /-(greek|greek-ext|latin|latin-ext)-/;
 let fontCss = "";

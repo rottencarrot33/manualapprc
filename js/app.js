@@ -30,11 +30,11 @@
     accounting: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/>'
   };
   const BIZ = [
-    { id: "restaurant", name: "Εστίαση", desc: "Εστιατόριο, καφέ, μπαρ (Kalypso)" },
-    { id: "hotel", name: "Ξενοδοχείο", desc: "Κρατήσεις, τιμοκατάλογοι, housekeeping" },
-    { id: "retail", name: "Λιανική", desc: "Κατάστημα, ταμείο, πληρωμή με κάρτα" },
-    { id: "wholesale", name: "Χονδρική και αποθήκη", desc: "Πελάτες, είδη, απογραφή, δελτία αποστολής" },
-    { id: "accounting", name: "Λογιστήριο", desc: "Πελάτες, λογιστική, myDATA" }
+    { id: "restaurant", name: "Εστίαση" },
+    { id: "hotel", name: "Ξενοδοχείο" },
+    { id: "retail", name: "Λιανική" },
+    { id: "wholesale", name: "Χονδρική και αποθήκη" },
+    { id: "accounting", name: "Λογιστήριο" }
   ];
   const svg = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const TICK = svg('<path d="M5 12l5 5 9-10"/>');
@@ -144,11 +144,10 @@
   const allowed = (cat) => !!biz && cat.biz.some((b) => biz.includes(b));
   const visibleSections = () =>
     sections.map((s) => ({ title: s.title, cats: s.cats.filter(allowed) })).filter((s) => s.cats.length);
-  const bizName = (id) => (BIZ.find((b) => b.id === id) || {}).name || id;
 
   function frame(title, { back = false, tab = null, tabsShown = true } = {}) {
     titleEl.textContent = title;
-    document.title = title === "Βοήθεια" ? "Βοήθεια Pylon" : `${title} · Βοήθεια Pylon`;
+    document.title = title === "Manual" ? "Manual" : `${title} · Manual`;
     backBtn.hidden = !back;
     document.body.classList.toggle("no-tabs", !tabsShown);
     tabs.forEach((t) => {
@@ -163,21 +162,19 @@
     return BIZ.map((b) => `
       <button type="button" class="biz" data-biz="${b.id}" aria-pressed="${selected.includes(b.id)}">
         <span class="bi">${svg(ICONS[b.id])}</span>
-        <span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></span>
+        <span><b>${esc(b.name)}</b></span>
         <span class="tick">${TICK}</span>
       </button>`).join("");
   }
 
   function renderSetup() {
-    frame("Βοήθεια", { tabsShown: false });
+    frame("Manual", { tabsShown: false });
     let picked = biz ? [...biz] : [];
     view.innerHTML = `
       <div class="setup">
-        <h2>Καλώς ήρθατε</h2>
-        <p>Διαλέξτε τι επιχείρηση έχετε. Θα βλέπετε μόνο τους οδηγούς που σας αφορούν. Μπορείτε να διαλέξετε περισσότερα από ένα.</p>
+        <h2>Τι επιχείρηση έχετε;</h2>
         <div class="biz-list">${bizButtons(picked)}</div>
         <button type="button" class="primary" id="go" ${picked.length ? "" : "disabled"}>Συνέχεια</button>
-        <p class="hint">Το αλλάζετε όποτε θέλετε από τις Ρυθμίσεις.</p>
       </div>`;
     const go = view.querySelector("#go");
     view.querySelectorAll(".biz").forEach((btn) => btn.addEventListener("click", () => {
@@ -194,14 +191,9 @@
   }
 
   function renderHome() {
-    frame("Βοήθεια", { tab: "home" });
+    frame("Manual", { tab: "home" });
     const secs = visibleSections();
     view.innerHTML = `
-      <div class="hello">
-        <p>Οδηγοί για</p>
-        ${biz.map((b) => `<span class="chip">${esc(bizName(b))}</span>`).join("")}
-        <a class="chip-edit" href="#settings">Αλλαγή</a>
-      </div>
       ${secs.map((s) => `
         <h2 class="sec-h">${esc(s.title)}</h2>
         <div class="list">
@@ -245,7 +237,6 @@
   function renderSearch() {
     frame("Αναζήτηση", { tab: "search" });
     view.innerHTML = `
-      <p class="label">Αναζήτηση στους οδηγούς σας</p>
       <div class="search-field">${SEARCH}<input id="sq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Αναζήτηση"></div>
       <div id="results"></div>`;
     const input = view.querySelector("#sq");
@@ -265,15 +256,14 @@
         if (words.every((w) => t.text.includes(w))) hits.push(t);
       })));
       if (!hits.length) {
-        results.innerHTML = `<div class="empty">Δεν βρέθηκε τίποτα για «${esc(raw)}».<br>Δοκιμάστε μια πιο γενική λέξη.</div>`;
+        results.innerHTML = `<div class="empty">Δεν βρέθηκε τίποτα.</div>`;
         return;
       }
       results.innerHTML = `
-        <p class="label">${hits.length} ${hits.length === 1 ? "αποτέλεσμα" : "αποτελέσματα"}</p>
         <div class="list">
           ${hits.map((t) => `
             <a class="row" href="#t-${t.id}" data-from-search>
-              <span class="row-t">${esc(t.title)}<span class="row-s">${esc(t.cat.title)}</span></span>
+              <span class="row-t">${esc(t.title)}</span>
               <span class="chev" aria-hidden="true"></span>
             </a>`).join("")}
         </div>`;
@@ -296,17 +286,15 @@
       <div class="list">
         ${BIZ.map((b) => `
           <label class="set-row">
-            <span class="row-t">${esc(b.name)}<span class="row-s">${esc(b.desc)}</span></span>
+            <span class="row-t">${esc(b.name)}</span>
             <span class="switch"><input type="checkbox" data-biz="${b.id}" ${biz.includes(b.id) ? "checked" : ""}><span></span></span>
           </label>`).join("")}
       </div>
-      <p class="hint" id="biz-hint">Κρατήστε ενεργή τουλάχιστον μία.</p>
       <h2 class="sec-h">Εμφάνιση</h2>
       <div class="seg" role="group" aria-label="Θέμα">
         <button type="button" data-theme-set="light" aria-pressed="${theme !== "dark"}">Φωτεινό</button>
         <button type="button" data-theme-set="dark" aria-pressed="${theme === "dark"}">Σκοτεινό</button>
-      </div>
-      <p class="about">Οι επιλογές σας αποθηκεύονται σε αυτή τη συσκευή.</p>`;
+      </div>`;
 
     const boxes = [...view.querySelectorAll("input[data-biz]")];
     const sync = () => {
@@ -371,14 +359,15 @@
     route();
   });
 
-  backBtn.addEventListener("click", () => {
+  function goBack() {
     if (steps > 0) history.back();
     else {
       const hash = location.hash.slice(1);
       const task = hash.startsWith("t-") && taskById.get(hash.slice(2));
       location.hash = task ? `#c-${task.cat.id}` : "#home";
     }
-  });
+  }
+  backBtn.addEventListener("click", goBack);
 
   const dialog = document.getElementById("shot-modal");
   const shotImg = document.getElementById("shot-img");
@@ -395,6 +384,19 @@
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
   });
+
+  const nativeApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (nativeApp) {
+    nativeApp.addListener("backButton", () => {
+      if (dialog.open) {
+        dialog.close();
+        return;
+      }
+      const hash = location.hash.slice(1) || "home";
+      if (hash === "home" || hash === "setup") nativeApp.exitApp();
+      else goBack();
+    });
+  }
 
   applyTheme();
   route();
