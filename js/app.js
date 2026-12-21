@@ -129,7 +129,7 @@
 
   let biz = store.get("biz", null);
   if (!Array.isArray(biz) || !biz.length) biz = null;
-  let theme = store.get("theme", "light");
+  let theme = store.get("theme", "dark");
   let query = "";
   let fromSearch = false;
   let steps = 0;
@@ -138,7 +138,7 @@
   function applyTheme() {
     document.documentElement.classList.toggle("dark", theme === "dark");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#15100c" : "#e8590c";
+    if (meta) meta.content = theme === "dark" ? "#181c14" : "#e8590c";
   }
 
   const allowed = (cat) => !!biz && cat.biz.some((b) => biz.includes(b));
@@ -292,8 +292,8 @@
       </div>
       <h2 class="sec-h">Εμφάνιση</h2>
       <div class="seg" role="group" aria-label="Θέμα">
-        <button type="button" data-theme-set="light" aria-pressed="${theme !== "dark"}">Φωτεινό</button>
-        <button type="button" data-theme-set="dark" aria-pressed="${theme === "dark"}">Σκοτεινό</button>
+        <button type="button" data-theme-set="light" aria-pressed="${theme === "light"}">Φωτεινό</button>
+        <button type="button" data-theme-set="dark" aria-pressed="${theme !== "light"}">Σκοτεινό</button>
       </div>`;
 
     const boxes = [...view.querySelectorAll("input[data-biz]")];

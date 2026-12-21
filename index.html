@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" class="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e8590c">
+    <meta name="theme-color" content="#181c14">
     <title>Manual</title>
     <meta name="claude:search" content="Εφαρμογή βοήθειας για πελάτες Pylon, Kalypso και ξενοδοχειακού. Ο χρήστης διαλέγει τον τύπο της επιχείρησής του (εστίαση, ξενοδοχείο, λιανική, χονδρική, λογιστήριο) και βλέπει μόνο τους οδηγούς που τον αφορούν, με αναζήτηση και ρυθμίσεις. Πορτοκαλί μπάρα, λίστες και κάρτες σαν εφαρμογή κινητού, με σκοτεινό θέμα.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,7 +127,9 @@
       }
     
       :root { --app-bg: #fff7f1; --on-accent: #ffffff; }
-      :root.dark { --app-bg: #15100c; }
+      :root.dark { --bg: #181c14; --surface: #20251b; --surface-2: #2a3023; --line: #353c2d; --ink: #ffffff; --muted: #babeb3; --note-bg: #22281c; --app-bg: #181c14; }
+      :root.dark .appbar { background: #181c14; color: #ffffff; box-shadow: 0 1px 0 var(--line); }
+      :root.dark .tabbar { background: #181c14; }
       html, body { min-height: 100%; }
       body { background: var(--app-bg); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
       button, a, input { font: inherit; }
